@@ -1,0 +1,2004 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "fkwIW",
+          "x": 0,
+          "y": 0,
+          "name": "1 Title",
+          "width": 1440,
+          "height": 900,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "RCfyW",
+              "x": 0,
+              "y": 100,
+              "name": "Stage art",
+              "width": 1440,
+              "height": 804,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-5.png",
+                "mode": "cover"
+              },
+              "layout": "none"
+            },
+            {
+              "type": "text",
+              "id": "eg4JX",
+              "x": 0,
+              "y": 24,
+              "name": "Logo",
+              "width": 1440,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0B0D10",
+                "offset": {
+                  "x": 8,
+                  "y": 8
+                }
+              },
+              "fill": "$text",
+              "fontFamily": "$display",
+              "fontSize": 120,
+              "fontWeight": "normal",
+              "textAlign": "center",
+              "content": "TYPEFEUD",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "C3ZIcC",
+              "x": 470,
+              "y": 828,
+              "name": "Start prompt",
+              "width": 500,
+              "height": 64,
+              "fill": "$ink",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tXCyU",
+                  "x": 0,
+                  "y": 16,
+                  "name": "Start label",
+                  "width": 500,
+                  "fill": "$hot",
+                  "fontFamily": "$display",
+                  "fontSize": 24,
+                  "fontWeight": "normal",
+                  "textAlign": "center",
+                  "content": "TYPE FIGHT TO START",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "uWLCA",
+          "x": 1560,
+          "y": 0,
+          "name": "2 Debate",
+          "width": 1440,
+          "height": 900,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "lLc3z",
+              "x": 0,
+              "y": 0,
+              "name": "Stage art",
+              "width": 1440,
+              "height": 660,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-10.png",
+                "mode": "cover"
+              },
+              "layout": "none"
+            },
+            {
+              "type": "frame",
+              "id": "q0O2UF",
+              "x": 0,
+              "y": 0,
+              "name": "HUD",
+              "width": 1440,
+              "height": 112,
+              "fill": "#00000000",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "F4fY91",
+                  "x": 40,
+                  "y": 24,
+                  "name": "MO health",
+                  "width": 520,
+                  "height": 44,
+                  "stroke": "$ink",
+                  "strokeWidth": 4,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "rH3p7",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Health fill",
+                      "width": 520,
+                      "height": 44,
+                      "fill": "$you"
+                    },
+                    {
+                      "type": "text",
+                      "id": "X7nRTF",
+                      "x": 404,
+                      "y": 7,
+                      "name": "Health",
+                      "width": 100,
+                      "fill": "$ink",
+                      "fontFamily": "$mono",
+                      "fontSize": 24,
+                      "fontWeight": "700",
+                      "textAlign": "right",
+                      "content": "100",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "O2Kdco",
+                  "x": 172,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Cx6TJ",
+                  "x": 228,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rUY96",
+                  "x": 284,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "AjHjE",
+                  "x": 340,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "frame",
+                  "id": "E037k",
+                  "x": 880,
+                  "y": 24,
+                  "name": "DEE health",
+                  "width": 520,
+                  "height": 44,
+                  "stroke": "$ink",
+                  "strokeWidth": 4,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "Wa8Hd",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Health fill",
+                      "width": 489,
+                      "height": 44,
+                      "fill": "$them"
+                    },
+                    {
+                      "type": "text",
+                      "id": "n4nwe",
+                      "x": 16,
+                      "y": 7,
+                      "name": "Health",
+                      "width": 100,
+                      "fill": "$ink",
+                      "fontFamily": "$mono",
+                      "fontSize": 24,
+                      "fontWeight": "700",
+                      "content": "94",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "a8kuwd",
+                  "x": 1220,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ZFXpY",
+                  "x": 1164,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "QFBZR",
+                  "x": 1108,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "NqnEA",
+                  "x": 1052,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "frame",
+                  "id": "OBvSh",
+                  "x": 580,
+                  "y": 16,
+                  "name": "Clock",
+                  "width": 280,
+                  "height": 92,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "A0pNW",
+                      "x": 0,
+                      "y": 8,
+                      "name": "Round",
+                      "width": 280,
+                      "fill": "$text",
+                      "fontFamily": "$display",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "THE DEBATE",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fKe7h",
+                      "x": 0,
+                      "y": 32,
+                      "name": "Time",
+                      "width": 280,
+                      "fill": "$hot",
+                      "fontFamily": "$display",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "0:41",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zOy4s",
+                  "x": 40,
+                  "y": 72,
+                  "name": "MO name",
+                  "width": 120,
+                  "height": 36,
+                  "fill": "$ink",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XkY9p",
+                      "name": "Fighter name",
+                      "fill": "$you",
+                      "fontFamily": "$display",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "content": "MO"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "APHNE",
+                  "x": 1280,
+                  "y": 72,
+                  "name": "DEE name",
+                  "width": 120,
+                  "height": 36,
+                  "fill": "$ink",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "m4zQq",
+                      "name": "Fighter name",
+                      "fill": "$them",
+                      "fontFamily": "$display",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "content": "DEE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "t3bS4A",
+              "x": 0,
+              "y": 660,
+              "name": "Typing panel",
+              "width": 1440,
+              "height": 240,
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 4
+              },
+              "fill": "$ink",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "GV8J8",
+                  "x": 40,
+                  "y": 26,
+                  "name": "JAB",
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "content": "JAB"
+                },
+                {
+                  "type": "text",
+                  "id": "hmXxW",
+                  "x": 300,
+                  "y": 26,
+                  "name": "JAB damage",
+                  "width": 40,
+                  "fill": "$hot",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "6",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Npbeb",
+                  "x": 40,
+                  "y": 62,
+                  "name": "JAB rule",
+                  "width": 300,
+                  "height": 4,
+                  "fill": "$you"
+                },
+                {
+                  "type": "text",
+                  "id": "JOOju",
+                  "x": 40,
+                  "y": 82,
+                  "name": "JAB line",
+                  "width": 300,
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 22,
+                  "fontWeight": "500",
+                  "lineHeight": 1.5,
+                  "content": "Four hours. I counted them.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "h66nQ",
+                  "x": 370,
+                  "y": 26,
+                  "name": "COMBO",
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "content": "COMBO"
+                },
+                {
+                  "type": "text",
+                  "id": "ZRyFV",
+                  "x": 750,
+                  "y": 26,
+                  "name": "COMBO damage",
+                  "width": 40,
+                  "fill": "$hot",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "13",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "c9ZCU",
+                  "x": 370,
+                  "y": 62,
+                  "name": "COMBO rule",
+                  "width": 420,
+                  "height": 4,
+                  "fill": "$you"
+                },
+                {
+                  "type": "text",
+                  "id": "pzeSU",
+                  "x": 370,
+                  "y": 82,
+                  "name": "COMBO line",
+                  "width": 420,
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 22,
+                  "fontWeight": "500",
+                  "lineHeight": 1.5,
+                  "content": "You were online the entire time and I have the receipts.",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "J2vX5l",
+                  "x": 820,
+                  "y": 26,
+                  "name": "HAYMAKER",
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "content": "HAYMAKER"
+                },
+                {
+                  "type": "text",
+                  "id": "ua1zu",
+                  "x": 1360,
+                  "y": 26,
+                  "name": "HAYMAKER damage",
+                  "width": 40,
+                  "fill": "$hot",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "30",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "H71Y0",
+                  "x": 820,
+                  "y": 62,
+                  "name": "HAYMAKER rule",
+                  "width": 580,
+                  "height": 4,
+                  "fill": "$you"
+                },
+                {
+                  "type": "text",
+                  "id": "DV2Uj",
+                  "x": 820,
+                  "y": 82,
+                  "name": "HAYMAKER line",
+                  "width": 580,
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 22,
+                  "fontWeight": "500",
+                  "lineHeight": 1.5,
+                  "content": "There is no universe in which four hours of silence followed by a single consonant is not a declaration of war.",
+                  "textGrowth": "fixed-width"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OnEgC",
+          "x": 3120,
+          "y": 0,
+          "name": "3 Roast",
+          "width": 1440,
+          "height": 900,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "CDwHr",
+              "x": 0,
+              "y": 0,
+              "name": "Stage art",
+              "width": 1440,
+              "height": 660,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-7.png",
+                "mode": "cover"
+              },
+              "layout": "none"
+            },
+            {
+              "type": "frame",
+              "id": "c4tVrW",
+              "x": 0,
+              "y": 0,
+              "name": "HUD",
+              "width": 1440,
+              "height": 112,
+              "fill": "#00000000",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "S7KEj5",
+                  "x": 40,
+                  "y": 24,
+                  "name": "MO health",
+                  "width": 520,
+                  "height": 44,
+                  "stroke": "$ink",
+                  "strokeWidth": 4,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "zOFJ9",
+                      "x": 203,
+                      "y": 0,
+                      "name": "Health fill",
+                      "width": 317,
+                      "height": 44,
+                      "fill": "$you"
+                    },
+                    {
+                      "type": "text",
+                      "id": "eeBxn",
+                      "x": 404,
+                      "y": 7,
+                      "name": "Health",
+                      "width": 100,
+                      "fill": "$ink",
+                      "fontFamily": "$mono",
+                      "fontSize": 24,
+                      "fontWeight": "700",
+                      "textAlign": "right",
+                      "content": "61",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "BS7zJ",
+                  "x": 172,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Nj9Cg",
+                  "x": 228,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "f6ewUZ",
+                  "x": 284,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "BZfWz",
+                  "x": 340,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "frame",
+                  "id": "iyr11",
+                  "x": 880,
+                  "y": 24,
+                  "name": "DEE health",
+                  "width": 520,
+                  "height": 44,
+                  "stroke": "$ink",
+                  "strokeWidth": 4,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "jYZP6",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Health fill",
+                      "width": 406,
+                      "height": 44,
+                      "fill": "$them"
+                    },
+                    {
+                      "type": "text",
+                      "id": "zyW9P",
+                      "x": 16,
+                      "y": 7,
+                      "name": "Health",
+                      "width": 100,
+                      "fill": "$ink",
+                      "fontFamily": "$mono",
+                      "fontSize": 24,
+                      "fontWeight": "700",
+                      "content": "78",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "hxkgV",
+                  "x": 1220,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "LFzI9",
+                  "x": 1164,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Hq0vQ",
+                  "x": 1108,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "E5eoD5",
+                  "x": 1052,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "frame",
+                  "id": "Q46NN4",
+                  "x": 580,
+                  "y": 16,
+                  "name": "Clock",
+                  "width": 280,
+                  "height": 92,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XTXxq",
+                      "x": 0,
+                      "y": 8,
+                      "name": "Round",
+                      "width": 280,
+                      "fill": "$text",
+                      "fontFamily": "$display",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "THE ROAST",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Acyas",
+                      "x": 0,
+                      "y": 32,
+                      "name": "Time",
+                      "width": 280,
+                      "fill": "$hot",
+                      "fontFamily": "$display",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "0:23",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "H4z3Y4",
+                  "x": 40,
+                  "y": 72,
+                  "name": "MO name",
+                  "width": 120,
+                  "height": 36,
+                  "fill": "$ink",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hvKnK",
+                      "name": "Fighter name",
+                      "fill": "$you",
+                      "fontFamily": "$display",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "content": "MO"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XbXmJ",
+                  "x": 1280,
+                  "y": 72,
+                  "name": "DEE name",
+                  "width": 120,
+                  "height": 36,
+                  "fill": "$ink",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "V1hPkJ",
+                      "name": "Fighter name",
+                      "fill": "$them",
+                      "fontFamily": "$display",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "content": "DEE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "cMQBm",
+              "x": 0,
+              "y": 660,
+              "name": "Typing panel",
+              "width": 1440,
+              "height": 240,
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 4
+              },
+              "fill": "$ink",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "l85Rt",
+                  "x": 40,
+                  "y": 26,
+                  "name": "Move",
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "content": "COMBO"
+                },
+                {
+                  "type": "text",
+                  "id": "ILY5P",
+                  "x": 1340,
+                  "y": 26,
+                  "name": "Move damage",
+                  "width": 60,
+                  "fill": "$hot",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "13",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "I4EmXI",
+                  "x": 40,
+                  "y": 78,
+                  "name": "typed",
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "Your comebacks arrive so late they"
+                },
+                {
+                  "type": "text",
+                  "id": "mWgWa",
+                  "x": 40,
+                  "y": 138,
+                  "name": "typed",
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "should come with a "
+                },
+                {
+                  "type": "text",
+                  "id": "rukUW",
+                  "x": 427.59999999999997,
+                  "y": 138,
+                  "name": "pending",
+                  "fill": "$pending",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "tracking number."
+                },
+                {
+                  "type": "rectangle",
+                  "id": "X4ylNQ",
+                  "x": 427.59999999999997,
+                  "y": 134,
+                  "name": "Caret",
+                  "width": 4,
+                  "height": 50,
+                  "fill": "$hot"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "s3FFQ",
+          "x": 0,
+          "y": 1040,
+          "name": "4 Fight",
+          "width": 1440,
+          "height": 900,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "pFl4I",
+              "x": 0,
+              "y": 0,
+              "name": "Stage art",
+              "width": 1440,
+              "height": 660,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-1.png",
+                "mode": "cover"
+              },
+              "layout": "none"
+            },
+            {
+              "type": "frame",
+              "id": "y6kPE8",
+              "x": 0,
+              "y": 0,
+              "name": "HUD",
+              "width": 1440,
+              "height": 112,
+              "fill": "#00000000",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DtV8Q",
+                  "x": 40,
+                  "y": 24,
+                  "name": "MO health",
+                  "width": 520,
+                  "height": 44,
+                  "stroke": "$ink",
+                  "strokeWidth": 4,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "o2vK1",
+                      "x": 276,
+                      "y": 0,
+                      "name": "Health fill",
+                      "width": 244,
+                      "height": 44,
+                      "fill": "$you"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GJPs1",
+                      "x": 404,
+                      "y": 7,
+                      "name": "Health",
+                      "width": 100,
+                      "fill": "$ink",
+                      "fontFamily": "$mono",
+                      "fontSize": 24,
+                      "fontWeight": "700",
+                      "textAlign": "right",
+                      "content": "47",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "wErUA",
+                  "x": 172,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "cXR8h",
+                  "x": 228,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "DqOM4",
+                  "x": 284,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "E6EDz",
+                  "x": 340,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "frame",
+                  "id": "hRS8K",
+                  "x": 880,
+                  "y": 24,
+                  "name": "DEE health",
+                  "width": 520,
+                  "height": 44,
+                  "stroke": "$ink",
+                  "strokeWidth": 4,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "rectangle",
+                      "id": "nqgvR",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Health fill",
+                      "width": 94,
+                      "height": 44,
+                      "fill": "$them"
+                    },
+                    {
+                      "type": "text",
+                      "id": "w7Sy2",
+                      "x": 16,
+                      "y": 7,
+                      "name": "Health",
+                      "width": 100,
+                      "fill": "$ink",
+                      "fontFamily": "$mono",
+                      "fontSize": 24,
+                      "fontWeight": "700",
+                      "content": "18",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rtKSo",
+                  "x": 1220,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$hot"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "QIZyA",
+                  "x": 1164,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "u1F8Q4",
+                  "x": 1108,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "C4Pfto",
+                  "x": 1052,
+                  "y": 84,
+                  "name": "Momentum pip",
+                  "width": 48,
+                  "height": 12,
+                  "stroke": "$ink",
+                  "strokeWidth": 2,
+                  "fill": "$ink"
+                },
+                {
+                  "type": "frame",
+                  "id": "bn7cM",
+                  "x": 580,
+                  "y": 16,
+                  "name": "Clock",
+                  "width": 280,
+                  "height": 92,
+                  "fill": "$ink",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pSV2y",
+                      "x": 0,
+                      "y": 8,
+                      "name": "Round",
+                      "width": 280,
+                      "fill": "$text",
+                      "fontFamily": "$display",
+                      "fontSize": 18,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "THE FIGHT",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "GMEyF",
+                      "x": 0,
+                      "y": 32,
+                      "name": "Time",
+                      "width": 280,
+                      "fill": "$hot",
+                      "fontFamily": "$display",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "0:12",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uzg4j",
+                  "x": 40,
+                  "y": 72,
+                  "name": "MO name",
+                  "width": 120,
+                  "height": 36,
+                  "fill": "$ink",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DztDr",
+                      "name": "Fighter name",
+                      "fill": "$you",
+                      "fontFamily": "$display",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "content": "MO"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Okdrg",
+                  "x": 1280,
+                  "y": 72,
+                  "name": "DEE name",
+                  "width": 120,
+                  "height": 36,
+                  "fill": "$ink",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sBeiK",
+                      "name": "Fighter name",
+                      "fill": "$them",
+                      "fontFamily": "$display",
+                      "fontSize": 22,
+                      "fontWeight": "normal",
+                      "content": "DEE"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "FVENl",
+              "x": 0,
+              "y": 660,
+              "name": "Typing panel",
+              "width": 1440,
+              "height": 240,
+              "stroke": "$line",
+              "strokeWidth": {
+                "top": 4
+              },
+              "fill": "$ink",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "nARU2",
+                  "x": 40,
+                  "y": 26,
+                  "name": "Move",
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "content": "HAYMAKER"
+                },
+                {
+                  "type": "text",
+                  "id": "hhGHH",
+                  "x": 1340,
+                  "y": 26,
+                  "name": "Move damage",
+                  "width": 60,
+                  "fill": "$hot",
+                  "fontFamily": "$display",
+                  "fontSize": 22,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "30",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "text",
+                  "id": "jqsOt",
+                  "x": 40,
+                  "y": 78,
+                  "name": "typed",
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "I have defended you in rooms you will never"
+                },
+                {
+                  "type": "text",
+                  "id": "vNONn",
+                  "x": 40,
+                  "y": 138,
+                  "name": "typed",
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "enter, and t"
+                },
+                {
+                  "type": "text",
+                  "id": "y8Eoai",
+                  "x": 284.79999999999995,
+                  "y": 138,
+                  "name": "wrong",
+                  "fill": "$error",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "g"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Ru5ya",
+                  "x": 284.79999999999995,
+                  "y": 184,
+                  "name": "Error underline",
+                  "width": 20.4,
+                  "height": 4,
+                  "fill": "$error"
+                },
+                {
+                  "type": "text",
+                  "id": "DJxCX",
+                  "x": 305.19999999999993,
+                  "y": 138,
+                  "name": "typed",
+                  "fill": "$text",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "is is how you repay m"
+                },
+                {
+                  "type": "text",
+                  "id": "j2yq8l",
+                  "x": 733.5999999999999,
+                  "y": 138,
+                  "name": "pending",
+                  "fill": "$pending",
+                  "fontFamily": "$mono",
+                  "fontSize": 34,
+                  "fontWeight": "500",
+                  "content": "e."
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Fpgu0",
+                  "x": 733.5999999999999,
+                  "y": 134,
+                  "name": "Caret",
+                  "width": 4,
+                  "height": 50,
+                  "fill": "$hot"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "xyHQU",
+              "x": 1170,
+              "y": 510,
+              "name": "Damage number",
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#0B0D10",
+                "offset": {
+                  "x": 6,
+                  "y": 6
+                }
+              },
+              "fill": "$hot",
+              "fontFamily": "$display",
+              "fontSize": 96,
+              "fontWeight": "normal",
+              "content": "-40"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N6i8O",
+          "x": 1560,
+          "y": 1040,
+          "name": "5 Knockout",
+          "width": 1440,
+          "height": 900,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "ch4Ke",
+              "x": 0,
+              "y": 0,
+              "name": "Stage art",
+              "width": 1440,
+              "height": 900,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-18.png",
+                "mode": "cover"
+              },
+              "layout": "none"
+            },
+            {
+              "type": "text",
+              "id": "fcD3U",
+              "x": 60,
+              "y": 40,
+              "name": "KO",
+              "fill": "$ink",
+              "fontFamily": "$display",
+              "fontSize": 260,
+              "fontWeight": "normal",
+              "content": "K.O."
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "eC19R",
+          "x": 3120,
+          "y": 1040,
+          "name": "6 Ending",
+          "width": 1440,
+          "height": 900,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "nVLSx",
+              "x": 0,
+              "y": 0,
+              "name": "Stage art",
+              "width": 1440,
+              "height": 900,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-19.png",
+                "mode": "cover"
+              },
+              "layout": "none"
+            },
+            {
+              "type": "frame",
+              "id": "v0QHO",
+              "x": 840,
+              "y": 90,
+              "name": "Result",
+              "width": 540,
+              "height": 720,
+              "fill": "$ink",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "U525z",
+                  "x": 40,
+                  "y": 40,
+                  "name": "Winner",
+                  "fill": "$you",
+                  "fontFamily": "$display",
+                  "fontSize": 64,
+                  "fontWeight": "normal",
+                  "content": "MO WINS"
+                },
+                {
+                  "type": "text",
+                  "id": "a5JHCY",
+                  "x": 40,
+                  "y": 176,
+                  "name": "WPM",
+                  "fill": "$pending",
+                  "fontFamily": "$mono",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "WPM"
+                },
+                {
+                  "type": "text",
+                  "id": "jjQsq",
+                  "x": 340,
+                  "y": 164,
+                  "name": "WPM value",
+                  "width": 160,
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 34,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "74",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "F6XbL",
+                  "x": 40,
+                  "y": 222,
+                  "name": "Rule",
+                  "width": 460,
+                  "height": 2,
+                  "fill": "$line"
+                },
+                {
+                  "type": "text",
+                  "id": "Y6oPXX",
+                  "x": 40,
+                  "y": 248,
+                  "name": "ACCURACY",
+                  "fill": "$pending",
+                  "fontFamily": "$mono",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "ACCURACY"
+                },
+                {
+                  "type": "text",
+                  "id": "btYjS",
+                  "x": 340,
+                  "y": 236,
+                  "name": "ACCURACY value",
+                  "width": 160,
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 34,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "96%",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "LuU8K",
+                  "x": 40,
+                  "y": 294,
+                  "name": "Rule",
+                  "width": 460,
+                  "height": 2,
+                  "fill": "$line"
+                },
+                {
+                  "type": "text",
+                  "id": "xfYvz",
+                  "x": 40,
+                  "y": 320,
+                  "name": "BIGGEST HIT",
+                  "fill": "$pending",
+                  "fontFamily": "$mono",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "BIGGEST HIT"
+                },
+                {
+                  "type": "text",
+                  "id": "q2FtG",
+                  "x": 340,
+                  "y": 308,
+                  "name": "BIGGEST HIT value",
+                  "width": 160,
+                  "fill": "$text",
+                  "fontFamily": "$display",
+                  "fontSize": 34,
+                  "fontWeight": "normal",
+                  "textAlign": "right",
+                  "content": "40",
+                  "textGrowth": "fixed-width"
+                },
+                {
+                  "type": "rectangle",
+                  "id": "nGXEW",
+                  "x": 40,
+                  "y": 366,
+                  "name": "Rule",
+                  "width": 460,
+                  "height": 2,
+                  "fill": "$line"
+                },
+                {
+                  "type": "frame",
+                  "id": "E5gdB",
+                  "x": 40,
+                  "y": 420,
+                  "name": "Last message",
+                  "width": 460,
+                  "height": 92,
+                  "fill": "$them",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "L1e4e",
+                      "x": 24,
+                      "y": 26,
+                      "name": "Message",
+                      "fill": "$ink",
+                      "fontFamily": "$mono",
+                      "fontSize": 28,
+                      "fontWeight": "700",
+                      "content": "u hungry?"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "V7xThs",
+                  "x": 40,
+                  "y": 560,
+                  "name": "Rematch",
+                  "width": 460,
+                  "height": 110,
+                  "fill": "$hot",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "IA5su",
+                      "x": 0,
+                      "y": 28,
+                      "name": "Rematch label",
+                      "width": 460,
+                      "fill": "$ink",
+                      "fontFamily": "$display",
+                      "fontSize": 40,
+                      "fontWeight": "normal",
+                      "textAlign": "center",
+                      "content": "REMATCH",
+                      "textGrowth": "fixed-width"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "pd4OS",
+          "x": 0,
+          "y": 2080,
+          "name": "7 Fighters",
+          "width": 1440,
+          "height": 1060,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "FjgOS",
+              "x": 0,
+              "y": 0,
+              "name": "Fighters art",
+              "width": 1440,
+              "height": 804,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-3.png",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "text",
+              "id": "hXq7D",
+              "x": 40,
+              "y": 832,
+              "name": "MO",
+              "fill": "$you",
+              "fontFamily": "$display",
+              "fontSize": 72,
+              "fontWeight": "normal",
+              "content": "MO"
+            },
+            {
+              "type": "text",
+              "id": "ptR9t",
+              "x": 40,
+              "y": 940,
+              "name": "MO bio",
+              "width": 620,
+              "fill": "$text",
+              "fontFamily": "$mono",
+              "fontSize": 24,
+              "fontWeight": "500",
+              "lineHeight": 1.4,
+              "content": "Loud. Swings big, apologises never.",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "ZqGVC",
+              "x": 760,
+              "y": 832,
+              "name": "DEE",
+              "fill": "$them",
+              "fontFamily": "$display",
+              "fontSize": 72,
+              "fontWeight": "normal",
+              "content": "DEE"
+            },
+            {
+              "type": "text",
+              "id": "TEqu9",
+              "x": 760,
+              "y": 940,
+              "name": "DEE bio",
+              "width": 620,
+              "fill": "$text",
+              "fontFamily": "$mono",
+              "fontSize": 24,
+              "fontWeight": "500",
+              "lineHeight": 1.4,
+              "content": "Precise. Keeps screenshots of everything.",
+              "textGrowth": "fixed-width"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "PGYiy",
+          "x": 1560,
+          "y": 2080,
+          "name": "8 Haymaker motion",
+          "width": 3000,
+          "height": 1240,
+          "fill": "$ink",
+          "layout": "none",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "m4zk1",
+              "x": 0,
+              "y": 150,
+              "name": "Motion art",
+              "width": 3000,
+              "height": 890,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "generated-4.png",
+                "mode": "cover",
+                "transform": [
+                  1,
+                  0,
+                  0,
+                  1.4285714285714286,
+                  0,
+                  -0.24285714285714288
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "id": "K4UUW",
+              "x": 60,
+              "y": 36,
+              "name": "Motion title",
+              "fill": "$text",
+              "fontFamily": "$display",
+              "fontSize": 64,
+              "fontWeight": "normal",
+              "content": "HAYMAKER"
+            },
+            {
+              "type": "text",
+              "id": "dN4bA",
+              "x": 60,
+              "y": 1074,
+              "name": "Beat 1",
+              "fill": "$hot",
+              "fontFamily": "$display",
+              "fontSize": 28,
+              "fontWeight": "normal",
+              "content": "Typing"
+            },
+            {
+              "type": "text",
+              "id": "y0bsEf",
+              "x": 60,
+              "y": 1126,
+              "name": "Beat note 1",
+              "width": 540,
+              "fill": "$text",
+              "fontFamily": "$mono",
+              "fontSize": 22,
+              "fontWeight": "500",
+              "lineHeight": 1.4,
+              "content": "Every correct key adds a letter",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "yvYR5",
+              "x": 650,
+              "y": 1074,
+              "name": "Beat 2",
+              "fill": "$hot",
+              "fontFamily": "$display",
+              "fontSize": 28,
+              "fontWeight": "normal",
+              "content": "Windup 180 ms"
+            },
+            {
+              "type": "text",
+              "id": "wAhEc",
+              "x": 650,
+              "y": 1126,
+              "name": "Beat note 2",
+              "width": 540,
+              "fill": "$text",
+              "fontFamily": "$mono",
+              "fontSize": 22,
+              "fontWeight": "500",
+              "lineHeight": 1.4,
+              "content": "Line finished, letters lock together",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "x3jXg",
+              "x": 1240,
+              "y": 1074,
+              "name": "Beat 3",
+              "fill": "$hot",
+              "fontFamily": "$display",
+              "fontSize": 28,
+              "fontWeight": "normal",
+              "content": "Swing 90 ms"
+            },
+            {
+              "type": "text",
+              "id": "GV4gH",
+              "x": 1240,
+              "y": 1126,
+              "name": "Beat note 3",
+              "width": 540,
+              "fill": "$text",
+              "fontFamily": "$mono",
+              "fontSize": 22,
+              "fontWeight": "500",
+              "lineHeight": 1.4,
+              "content": "Camera pushes in",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "yPtd0",
+              "x": 1830,
+              "y": 1074,
+              "name": "Beat 4",
+              "fill": "$hot",
+              "fontFamily": "$display",
+              "fontSize": 28,
+              "fontWeight": "normal",
+              "content": "Hit 70 ms freeze"
+            },
+            {
+              "type": "text",
+              "id": "t6v8v",
+              "x": 1830,
+              "y": 1126,
+              "name": "Beat note 4",
+              "width": 540,
+              "fill": "$text",
+              "fontFamily": "$mono",
+              "fontSize": 22,
+              "fontWeight": "500",
+              "lineHeight": 1.4,
+              "content": "Damage lands, one white frame",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "i6fjx",
+              "x": 2420,
+              "y": 1074,
+              "name": "Beat 5",
+              "fill": "$hot",
+              "fontFamily": "$display",
+              "fontSize": 28,
+              "fontWeight": "normal",
+              "content": "Recover 400 ms"
+            },
+            {
+              "type": "text",
+              "id": "AuPyc",
+              "x": 2420,
+              "y": 1126,
+              "name": "Beat note 5",
+              "width": 540,
+              "fill": "$text",
+              "fontFamily": "$mono",
+              "fontSize": 22,
+              "fontWeight": "500",
+              "lineHeight": 1.4,
+              "content": "Letters fall and stay on the floor",
+              "textGrowth": "fixed-width"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "ink": {
+      "type": "color",
+      "value": "#0B0D10"
+    },
+    "panel": {
+      "type": "color",
+      "value": "#14181D"
+    },
+    "line": {
+      "type": "color",
+      "value": "#2A313A"
+    },
+    "you": {
+      "type": "color",
+      "value": "#56B4E9"
+    },
+    "them": {
+      "type": "color",
+      "value": "#E69F00"
+    },
+    "hot": {
+      "type": "color",
+      "value": "#F0E442"
+    },
+    "error": {
+      "type": "color",
+      "value": "#D55E00"
+    },
+    "text": {
+      "type": "color",
+      "value": "#E8EDF2"
+    },
+    "pending": {
+      "type": "color",
+      "value": "#8A97A5"
+    },
+    "display": {
+      "type": "string",
+      "value": "Dela Gothic One"
+    },
+    "mono": {
+      "type": "string",
+      "value": "JetBrains Mono"
+    }
+  },
+  "fileToken": "b281ddef-3961-49ba-a441-aad8fbdcf6ea"
+}

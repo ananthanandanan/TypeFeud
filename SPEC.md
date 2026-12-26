@@ -10,7 +10,9 @@
 
 ### 1.1 What this is
 
-A two-player online typing game. Two stick figures have an argument that escalates over three rounds — debate, roast, fistfight — and typing performance drives the outcome. All text is pre-authored. Players are performers delivering lines, not authors composing them.
+A two-player online typing game. Two friends, Mo and Dee, have an argument that starts with a one-letter reply ("k.") and escalates over three rounds — debate, roast, fistfight — and typing performance drives the outcome. All text is pre-authored. Players are performers delivering lines, not authors composing them.
+
+Mo and Dee are adults with chat bubbles for heads. They are deliberately non-human: no skin, no hair, no features that read as a race. You are always Mo; the opponent is always Dee.
 
 ### 1.2 What this is not
 
@@ -44,6 +46,7 @@ Every scoping decision defers to that test. It is the reason replay/clip export 
 
 | Phase | Duration | Purpose |
 |---|---|---|
+| Title | until the player types FIGHT | the way in is the game itself; the key press also unlocks audio |
 | Matchmaking | until paired | queue, bot fallback |
 | Arena reveal | 3s | sets topic and context |
 | **Round 0 — The Trigger** | ~2s | quick-draw, single word |
@@ -353,7 +356,7 @@ Typing games are unusually friendly to netcode: **no physics, no collision, and 
 
 1. **Never stream keystrokes.** Send progress snapshots at ~10Hz: `{lineId, charIndex, errors}`.
 2. **Local input renders instantly**, zero latency, correct by construction.
-3. **Opponent is a slightly-delayed replica.** A stick figure winding up 80ms late is visually identical to one that isn't.
+3. **Opponent is a slightly-delayed replica.** A fighter winding up 80ms late is visually identical to one that isn't.
 4. **Derive animations from progress; never send animation events.** Client sees opponent progress cross a threshold and plays the punch. Fewer messages, fewer desync bugs.
 5. **Server owns text, clock, and outcome.** Clients never decide who won.
 
@@ -540,7 +543,11 @@ Export, durable replay storage and clip playback remain Milestone 6.
 
 ### 6.1 Layout
 
-Split screen, mirrored. Player always on the **left**. Stick figures face each other at centre. HP bars top-left and top-right. The three line options occupy the lower third on the player's side.
+The stage fills the top of the screen; an opaque typing panel of constant height sits below it. Player always on the **left**. Mo and Dee face each other. HP bars top-left and top-right, momentum beneath, clock between.
+
+The panel shows the three lines while the player is choosing and only the chosen line once they lock in. Neither state changes its height.
+
+One 3D canvas stays mounted from title to ending. The set is one kitchen that rearranges itself: kitchen at 2am (debate), a stage with a crowd (roast), a broken slab over a city (fight), then the wrecked kitchen at sunrise.
 
 ### 6.2 The typing surface
 
@@ -554,17 +561,21 @@ This is the most-looked-at element in the game and deserves disproportionate pol
 
 ### 6.3 Feedback timing
 
-Damage numbers, screen shake, and hit animations fire **on line completion**, not per keystroke. Per-keystroke feedback is noise and makes the screen unreadable at speed.
+Damage numbers, screen shake, and hit animations fire **on line completion**, not per keystroke.
+
+Each keystroke does put its letter on stage as a solid object, beside the fighter who typed it. Finished words pile up; finishing the line throws the pile. This is progress made visible, not a hit: it never shakes the camera and never enters the typing panel.
 
 ### 6.4 Animation
 
-**Recommendation: Rive.** Small runtime, state-machine driven, blends between states properly, built for exactly this. If you are not an animator, this gets you further faster than hand-rigged SVG.
+**Three.js, driven imperatively from one loop** (`apps/web/src/stage`). Rive was the earlier recommendation and is 2D only; React Three Fiber adds a React layer over parts that all move every frame. Characters, sets and sounds are built in code, so there are no model or audio files.
 
-Alternative: SVG + CSS transforms. Free, total control, tedious — but stick figures are line segments, so it is genuinely viable.
+The stage is a pure consumer. `cues.ts` compares two views of the match and lists what happened (§4.3 rule 4); nothing on stage is ever read back, so it cannot affect a result. Timing constants live in `stage/timing.ts`, not in `Tuning`, for the same reason.
 
-Avoid Canvas/Pixi. Two characters and no particle load does not justify it.
+Contact lands 110–270ms after the line resolves. The HP bar waits for it. The next deal does not: play is never held up by an animation.
 
-**Required states:** idle, typing (small bob), windup, strike, hit-taken, stagger, special, victory, defeat.
+**States:** idle, typing, windup, strike, hit-taken, stagger, victory, defeat, each round with its own three attacks. A Special enlarges the hit rather than having a move of its own.
+
+Without WebGL the match plays with the HUD and typing panel alone. If frames run long, the canvas drops resolution before it drops frames.
 
 ### 6.5 Readability under chaos
 
@@ -572,10 +583,9 @@ Sabotage, screen shake, and crowd reactions must never obscure the player's own 
 
 ### 6.6 Results screen
 
-Not a stats dump. Lead with the clip. Then WPM / accuracy / biggest hit. **Rematch button large and centred** — it should be the obvious next action.
+Not a stats dump. The knockout plays, then Mo and Dee sit in the wreck and share noodles while the loser texts first. Beside them: WPM / accuracy / biggest hit. **Rematch button large and focused** — it should be the obvious next action.
 
-Until clip playback/export ships in Milestone 6, the leading reel is an honest
-still of the player's biggest hit rather than a fake video control. Result WPM is
+The clip takes the lead here once export ships in Milestone 6. Result WPM is
 gross speed across completed lines, measured over active line-typing time;
 decision time between lines is excluded. Accuracy is completed characters minus
 final uncorrected errors, divided by completed characters — repaired errors cost
@@ -585,7 +595,8 @@ replay. Rematch creates a fresh session and seed while retaining recent history.
 
 ### 6.7 Accessibility
 
-- Reduced-motion setting disables shake and sabotage jitter (sabotage becomes a dimmed overlay instead)
+- Reduced motion (from the OS setting) disables shake, hit-stop, slow motion, camera moves and sabotage jitter (sabotage becomes a dimmed overlay instead)
+- Sound can be muted; the choice is kept in localStorage
 - Dyslexia-friendly font option
 - No red/green-only signalling — pair colour with underline/weight
 - Full keyboard navigation; the game is already keyboard-first
@@ -614,10 +625,9 @@ pnpm dev          # turbo: web on :3000, server on :3001
   queue-empty fallback. With the ghost on, which is to say normally, it drives
   every round: the ghost picks a line, types it at a canned
   human pace, lands damage, and is dealt three more after the impact beat, the
-  same as the player. Without the flag the opponent stays idle, and the HUD's
-  opponent activity strip is hidden rather than showing a still bar — an idle
-  strip would be a lie about what the other side is doing.
-- **`?round=3`** — jump straight to a round for tuning
+  same as the player. Its letters appear on stage as it types, which is what
+  the HUD's opponent activity strip used to be for.
+- **`?round=3`** — jump straight to a round for tuning; also skips the title screen
 - **Tuning panel** (dev-only) — live-edit damage constants, timers, WPM par
 - **Two-tab local multiplayer** — open two browser tabs, both hit the local server
 
@@ -663,7 +673,7 @@ Queue, room lifecycle, disconnect/reconnect, ghost fallback when the queue is em
 **Why here and not earlier:** this is the first milestone where Durable Objects *save* work rather than relocate it. Before Milestone 4 there is no queue and no room registry, so the platform buys you nothing and costs you iteration speed. After Milestone 4, you would be throwing away queue logic you had just written.
 
 ### Milestone 5 — Art
-Rive integration, all animation states, arena backdrops, crowd figures, sound.
+Fighters, animation states, sets, crowd and sound were built ahead of order (§6.4). Remaining: sabotage visuals and the tuning pass over timing.
 
 ### Milestone 6 — Clips
 Replay storage, `/r/[matchId]` playback route, GIF/MP4 export, share cards.
@@ -707,7 +717,7 @@ Concretely, the port **deletes** code:
 | Match rooms | Durable Object — one instance per `matchId` |
 | Matchmaking queue | Durable Object — one instance (shard by region later) |
 | Replay traces | R2 |
-| Static assets, Rive files | Workers Assets |
+| Static assets | Workers Assets |
 | Next.js ISR cache | KV (`NEXT_INC_CACHE_KV`) |
 | Accounts / stats (Phase 3) | D1 |
 | Rate limiting | Workers Rate Limiting binding |

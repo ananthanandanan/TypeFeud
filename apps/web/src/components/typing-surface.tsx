@@ -17,8 +17,8 @@
 import { displayLine, type DisplayChar, type LineProgress } from "@typefeud/game";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-const FONT_SIZE_PX = 32;
-const LINE_HEIGHT = 1.7;
+const FONT_SIZE = "clamp(20px, 2.5vw, 32px)";
+const LINE_HEIGHT = 1.55;
 
 interface Caret {
   x: number;
@@ -50,8 +50,8 @@ function chunk(chars: DisplayChar[]): { start: number; chars: DisplayChar[] }[] 
 
 const STATE_CLASS: Record<DisplayChar["state"], string> = {
   correct: "text-text",
-  current: "text-muted",
-  pending: "text-muted",
+  current: "text-pending",
+  pending: "text-pending",
   wrong: "text-error underline decoration-[3px] underline-offset-[6px] decoration-[color:var(--error)]",
 };
 
@@ -92,12 +92,12 @@ export function TypingSurface({ text, progress }: { text: string; progress: Line
   }, [measure]);
 
   return (
-    <div className="border-edge bg-panel border-2 px-9 py-8">
+    <div>
       <div
         ref={containerRef}
         className="relative font-medium"
         style={{
-          fontSize: `${FONT_SIZE_PX}px`,
+          fontSize: FONT_SIZE,
           lineHeight: LINE_HEIGHT,
           letterSpacing: "0.01em",
         }}

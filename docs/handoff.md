@@ -1,131 +1,51 @@
 # Handoff
 
-Issue #1, CI and repository-wide linting, is implemented and verified locally on
-`main`. The work is not committed or pushed yet. The last pushed commit is
-`e419b85` (`feat: results and intermission taunts`).
+The game has a new look: a Three.js stage with two chat-bubble fighters, Mo and
+Dee. It covers title, all three rounds, knockout and ending, against the ghost.
+Match rules, `packages/game`, wire schemas and stored data are unchanged.
 
-A self-contained visual walkthrough now exists at
-`docs/review/commit-e419b85.html`. It explains the starting gap, CI control
-flow, monorepo lint coverage, formatting baseline, version decisions, local
-verification and the final hosted-run gate. Use it as the review artifact for
-this working-tree change; the filename reflects the current HEAD beneath the
-uncommitted work, not a commit containing the CI implementation.
+**Branch:** `feat/chat-bubble-stage`, committed locally, not pushed
+**Last updated:** 2026-12-27
 
-**Branch:** `main`, ahead of `origin/main` only through uncommitted changes
-**Last updated:** 2026-09-20
-**Working dir:** `/Users/ananthan2k/Gitrepos/TypeFeud`
+## How it fits together
 
-## What #1 built
+`useMatch` still owns the match. `match-stage.tsx` turns it into a `StageView`;
+`StageCanvas` hands that to the stage; the stage acts out the difference.
 
-`.github/workflows/ci.yml` runs on every push and pull request. It has one
-read-only `verify` job with a 15-minute timeout and cancels an older run when a
-new commit arrives on the same ref. Its steps are intentionally separate so the
-GitHub UI says exactly which contract failed:
-
-1. lint every workspace and check formatting;
-2. run all tests;
-3. typecheck all workspaces;
-4. validate the committed content pools;
-5. create the production build.
-
-The workflow uses `actions/checkout@v7` and `pnpm/setup@v2`. The pnpm action
-reads the exact `pnpm@11.18.0` version from `package.json`, installs Node 22,
-requires the committed lockfile and caches the pnpm store. Telemetry is disabled
-for Next.js and Turbo in CI.
-
-## Repository-wide lint and format
-
-The four workspaces that previously had no lint command now run `eslint .`.
-Turbo invokes all five workspace lint tasks; dependency-aware ordering is wired
-through `turbo.json`. The web app retains its Next.js Core Web Vitals and
-TypeScript config. A new root flat config supplies the recommended ESLint and
-TypeScript ESLint rules to the server and shared packages.
-
-Root `pnpm lint` now runs both Turbo lint and `pnpm format:check`. Prettier uses
-the repository's established two-space, double-quote, semicolon style with a
-120-column width. Generated design/plan HTML, Markdown and generated/cache
-directories are excluded. The first run mechanically normalized 37 existing
-source/config files; tests and typechecks prove the rewrite did not alter
-behavior.
-
-The repo stays on ESLint 9 for now. ESLint 10 is current and the top-level Next
-config accepts it, but the import, JSX accessibility and React plugins bundled
-by `eslint-config-next@16.3.0` still declare ESLint 9 as their maximum peer.
-Forcing 10 would leave every install with peer warnings. Revisit this with the
-next Next.js/plugin upgrade.
-
-The local pnpm repair created `.pnpm-store/` in the repo, so that cache directory
-is now explicitly ignored alongside `node_modules/`.
-
-## Files and scope
-
-| Area | Change |
+| File in `apps/web/src/stage` | Job |
 |---|---|
-| `.github/workflows/ci.yml` | Push/PR verification job with pinned runtime/package-manager behavior. |
-| `eslint.config.mjs` | Root flat ESLint config for non-web TypeScript. |
-| `.prettierrc.json`, `.prettierignore` | Repository source/config format contract; generated review artifacts are excluded. |
-| Root `package.json` | Lint + format scripts and explicit lint/format dependencies. |
-| Four non-web `package.json` files | Added workspace lint scripts. |
-| `turbo.json` | Dependency-aware lint task. |
-| `pnpm-lock.yaml` | Locked the new tooling dependencies. |
-| `.gitignore` | Ignores the local pnpm store. |
-| 37 source/config files | Mechanical first Prettier baseline only. |
-| `TASKS.md` | Marks #1 done locally. |
-| `docs/review/commit-e419b85.html` | Visual walkthrough of the completed local CI implementation. |
+| `cues.ts` | Two views in, list of cues out. Pure, unit tested. Start here. |
+| `stage.ts` | Renderer, loop, camera, hits, knockout |
+| `fighter.ts`, `poses.ts`, `face.ts` | Rig, every pose and attack, the drawn face |
+| `letters.ts` | Typed letters: word, pile, thrown, hammer, debris |
+| `sets.ts` | One set of props with a place in each scene |
+| `sound.ts` | All audio, synthesised |
+| `timing.ts` | Contact and knockout times |
+| `toon.ts` | Flat shading and the ink outline |
 
-## Verification
+To add an attack, edit `ATTACKS` in `poses.ts`. To add a set, add a `SetName` and
+give each prop a spot.
 
-All checks were run after the Prettier baseline:
+## Watch out for
 
-- `pnpm lint` — five workspace ESLint tasks passed; Prettier reported every
-  matched file formatted.
-- `pnpm test` — **188 passed**: game 108, web 48, content 28, protocol 4;
-  server has no test files yet and exits successfully by design.
-- `pnpm typecheck` — passed in all five workspaces.
-- `pnpm --filter @typefeud/content validate` — 11 passed.
-- `pnpm build` — passed with the normal Next.js Turbopack production path.
-- `pnpm peers check` — no peer dependency issues.
-- `git diff --check` — passed after the handoff rewrite.
+- An opponent snapshot gives an error *count*, pinned to the newest characters.
+  `cues.ts` reacts only when the count rises.
+- The next deal arrives about when a haymaker connects. Anything shown for a hit
+  must hold its own copy of the outcome, as `Damage` in `match-hud.tsx` does.
+- `toon` sets `shadowSide: FrontSide`. Without it every body sits in the shadow of
+  its own outline.
 
-After creating the visual walkthrough, `docs/review` was added to
-`.prettierignore` so the review-board skill's canonical CSS and JavaScript stay
-unchanged. `pnpm lint` was rerun: all five Turbo lint tasks succeeded and
-Prettier reported `All matched files use Prettier code style!`.
+## Waiting on the user
 
-The workflow itself cannot run until these files are pushed to GitHub. After
-push, confirm the first **CI / verify** run is green before closing #1.
+`packages/content/drafts/groupchat-roast.json` and `groupchat-fight.json` hold 45
+draft lines each (20 jab, 15 combo, 10 haymaker). They pass the validator but
+nobody has reviewed them, and the folder is git-ignored. Until they are approved
+and moved to `pool/`, the roast and fight use debate lines, and exhausted tiers
+repeat. `pool.ts` needs an import for each file.
 
-## Next session
+## Next
 
-The highest-value next feature is #11, the offline content pipeline and complete
-Group Chat arena. It unlocks #12, the Milestone 2 tuning pass. #10 accessibility
-is also unblocked and can run independently.
-
-Suggested order:
-
-1. inspect `git status --short` and the pending diff, including
-   `docs/review/commit-e419b85.html`;
-2. commit the complete #1 working tree with a history-compatible message such
-   as `chore: add CI and repo-wide linting`;
-3. push `main`, then use GitHub Actions (or `gh run list --workflow CI`) to find
-   and confirm the first **CI / verify** run;
-4. close #1 only after that hosted run is green;
-5. start #11: `scripts/generate-content.ts`, ignored drafts, human-review
-   promotion, about 270 gameplay lines, 10 triggers and 12 taunts;
-6. complete #10 accessibility;
-7. run #12 tuning to close Milestone 2;
-8. move to #13 rooms/clock sync and #14 live multiplayer.
-
-## Skills used this session
-
-- `/ank:review-board` — produced
-  `docs/review/commit-e419b85.html` for the finished local CI feature.
-- `/ank:handoff` — updated this canonical handoff in place for the next session,
-  as required by the repository guidelines.
-
-## Previous completed feature state
-
-#8 intermission taunts and #9 results/rematch are merged on `main` in `e419b85`.
-The user manually verified both behaviors before that commit was pushed. The
-results screen stores recent WPM for later ghost matching; taunts are committed,
-validated canned content and replay as completed ID/text events.
+1. Review the drafts, then promote them (#11).
+2. #10 accessibility: reduced motion, mute and focus are in; the font option is not.
+3. #12 tuning, with stage timing included.
+4. #13 rooms and #14 live multiplayer.

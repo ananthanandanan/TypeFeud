@@ -1,5 +1,16 @@
 # Design
 
+**Current direction:** `typefeud-reimagined.pen` in this folder (open in pen.dev) — title,
+the three rounds, knockout, ending, both fighters and the haymaker sequence. It
+replaces the Fight screen, Results, Impact beat, Physics and Figure vocabulary
+artboards below. The palette, the typing-surface states and the two rules still hold.
+
+- **Characters** — Mo (blue: wide bubble, hoodie, bunny slippers) and Dee (orange: tall
+  bubble, round glasses, puffer jacket). Adults, non-human, race-neutral. Keep it so.
+- **Display type** — Dela Gothic One for names, numbers and titles. The 3D letters are cut
+  from the same face (`apps/web/src/stage/letterforms.json`, OFL).
+- **Look** — three flat light steps and a black ink outline (`apps/web/src/stage/toon.ts`).
+
 **The canvas lives here:** <https://claude.ai/code/artifact/5c1997e1-3227-48cd-9f5b-643510e5db82>
 
 Eight artboards on two rows — screens on top, system underneath:
@@ -17,13 +28,13 @@ Eight artboards on two rows — screens on top, system underneath:
 
 ## The system, in short
 
-- **Type** — JetBrains Mono throughout, one family. Weight and size do all the work.
+- **Type** — JetBrains Mono for everything typed or read; Dela Gothic One for display.
 - **Ground** — `#0B0D10`, panels `#14181D`, 2px borders, no border radius.
 - **Players** — you are `#56B4E9`, opponent is `#E69F00`. Okabe–Ito, distinguishable
   under every form of colourblindness, and reinforced by position (you always left).
 - **States** — `#D55E00` errors, always with an underline; `#F0E442` momentum,
   specials, caret, and damage bursts.
-- **Text** — `#E8EDF2` correct, `#5A6672` pending.
+- **Text** — `#E8EDF2` correct, `#97A4B1` pending (`#5A6672` was too dim to read ahead in).
 
 Two rules the whole design is built to make structurally true:
 
@@ -48,9 +59,3 @@ editing locally or you will overwrite someone's work.
 
 - Lunge distance and hang time read well as stills; they are unproven in motion.
   A Milestone 5 tuning question.
-- Stick figures are drawn as thick round-capped strokes rather than true filled
-  outlines — close to the reference pictogram style and far easier to rig, but a
-  simplification.
-- SPEC §6.4 calls SVG viable "because stick figures are line segments". Filled
-  pictograms are more work to rig by hand than that implies; it strengthens the
-  case for Rive at Milestone 5.

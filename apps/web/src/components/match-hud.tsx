@@ -1,24 +1,27 @@
 "use client";
 
 /**
- * The HUD from the fight-screen artboard. SPEC §6.1.
+ * Health, momentum and the clock, over the top of the stage. SPEC §6.1.
  *
- * Three columns: you top-left, the opponent top-right and mirrored, the round
- * and its countdown down the middle. You are always on the left and always in
- * `you` blue, so the two players are told apart by position as well as hue —
- * rule 1 of the design system (SPEC §6.7).
+ * You are always on the left and always blue, so the two players are told
+ * apart by position as well as hue (SPEC §6.7).
  *
- * The countdown here is a **render**, not a tick. It reads the clock every
- * 100ms and paints a number; it never touches game state, which is what
- * `tickRound` is for. SPEC §4.6 puts the countdown on the client for exactly
- * this reason, so the interval below is not the tick loop invariant 8 forbids.
+ * The countdown is a render, not a tick. It reads the clock every 100ms and
+ * paints a number; `tickRound` is what ends a round.
  */
 
-import { activeLine, uncorrectedErrors, type LineOutcome, type RoundName, type RoundState } from "@typefeud/game";
+import {
+  MOMENTUM_CHARGES_FOR_SPECIAL,
+  type LineOutcome,
+  type PlayerSlot,
+  type RoundName,
+  type RoundState,
+} from "@typefeud/game";
 import { useEffect, useState } from "react";
-import { FighterBar } from "@/components/fighter-bar";
+import { CONTACT_MS } from "@/stage/timing";
 
-/** SPEC §2.1. The trigger is round 0 — a pacing beat, not a numbered round. */
+export const FIGHTER_NAME = ["MO", "DEE"] as const;
+
 const ROUND_TITLE: Record<RoundName, string> = {
   trigger: "THE TRIGGER",
   debate: "THE DEBATE",
@@ -26,167 +29,139 @@ const ROUND_TITLE: Record<RoundName, string> = {
   fight: "THE FIGHT",
 };
 
-const ROUND_NUMBER: Record<RoundName, number> = { trigger: 0, debate: 1, roast: 2, fight: 3 };
-
 export function MatchHud({
   round,
   startedAt,
-  opponentName,
+  outcomes,
   live,
-  opponentOutcome,
-  showOpponentActivity,
 }: {
   round: RoundState;
   /** performance.now() when this round began, or null before it has */
   startedAt: number | null;
-  opponentName: string;
-  /** the opponent's last landed line, for the beat after it lands */
-  opponentOutcome: LineOutcome | null;
-  /** false with no opponent driving progress — an idle strip is a lie */
-  showOpponentActivity: boolean;
-  /**
-   * Whether the round is being played right now. False across the intermission,
-   * where the HUD stays mounted showing the round that just ended — its clock
-   * has nothing left to count and its Special cannot be armed, so neither is
-   * offered rather than sitting there expired.
-   */
+  /** each player's last landed line, for the beat after it lands */
+  outcomes: readonly [LineOutcome | null, LineOutcome | null];
+  /** false between rounds, when there is no clock and no Special to offer */
   live: boolean;
 }) {
-  const [you, them] = round.players;
-  // Round 3 opens above the base pool (SPEC §2.7), so the bar has to be scaled
-  // against what this round actually started with or a carried advantage would
-  // render as a bar that cannot move until it has been spent.
-  const max = Math.max(you.hp, them.hp, 100);
+  // Round 3 opens above the base pool (SPEC §2.7), so the bar scales to fit.
+  const max = Math.max(round.players[0].hp, round.players[1].hp, 100);
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-10">
-      <FighterBar
-        name="YOU"
-        hp={you.hp}
-        max={max}
-        momentum={you.momentum}
-        specialArmed={you.specialArmed}
-        showSpecialHint={live}
-        side="you"
-      />
-
-      <div className="flex flex-col items-center gap-1.5">
-        <span className="text-muted text-xs tracking-[0.32em]">ROUND {ROUND_NUMBER[round.round]}</span>
-        <span className="text-[26px] font-extrabold tracking-[0.22em]">{ROUND_TITLE[round.round]}</span>
-        {/* The slot keeps its height either way, so the HUD does not jump
-            when a round ends (SPEC §6.2's no-layout-shift rule). */}
-        <div className="flex h-11 items-center">{live ? <RoundClock round={round} startedAt={startedAt} /> : null}</div>
+    <>
+      <div className="absolute inset-x-0 top-0 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 p-3 sm:gap-5 sm:px-8 sm:py-5">
+        <Fighter round={round} slot={0} max={max} hitBy={outcomes[1]} live={live} />
+        <div className="bg-ground flex min-w-28 flex-col items-center px-3 py-2 sm:min-w-56 sm:px-5">
+          <span className="font-display text-[clamp(0.7rem,1.4vw,1.1rem)] whitespace-nowrap">
+            {ROUND_TITLE[round.round]}
+          </span>
+          {/* Keeps its height between rounds, so the bar never jumps. */}
+          <span className="font-display flex h-9 items-center text-[clamp(1.5rem,2.8vw,2.25rem)] leading-none tabular-nums">
+            {live ? <RoundClock round={round} startedAt={startedAt} /> : null}
+          </span>
+        </div>
+        <Fighter round={round} slot={1} max={max} hitBy={outcomes[0]} live={live} />
       </div>
-
-      <div className="flex flex-col gap-2.5">
-        <FighterBar
-          name={opponentName}
-          hp={them.hp}
-          max={max}
-          momentum={them.momentum}
-          specialArmed={them.specialArmed}
-          showSpecialHint={live}
-          side="opponent"
-        />
-        {showOpponentActivity ? <OpponentActivity player={them} outcome={opponentOutcome} /> : null}
-      </div>
-    </div>
+      <Damage outcome={outcomes[0]} from={0} />
+      <Damage outcome={outcomes[1]} from={1} />
+    </>
   );
 }
 
-/**
- * That the opponent is typing, and roughly how far in. SPEC §4.3 — this is a
- * render of progress snapshots and nothing more, which is the point: it can
- * only ever show what multiplayer will actually have.
- *
- * What it deliberately does not show is their text. TypeRacer can put a car on
- * a shared track because both players race the same passage; here the opponent
- * holds three lines you were not dealt, and painting them would have the
- * player reading the wrong half of the screen at speed. So the strip carries
- * position and the HP bar above it carries the contest — the stick figures do
- * the rest at Milestone 5 (SPEC §6.4), and this is the stand-in until they do.
- *
- * It lives outside the typing panel's bounding box, on the opponent's side, so
- * rule 2 of the design system holds: nothing here can reach the player's text.
- */
-function OpponentActivity({ player, outcome }: { player: RoundState["players"][number]; outcome: LineOutcome | null }) {
-  const line = activeLine(player);
-  const progress = player.progress;
-  const landed = outcome !== null;
-  const typed = line && progress ? Math.min(progress.charIndex, line.text.length) : 0;
-  const errors = progress ? uncorrectedErrors(progress) : 0;
-  // A landed line reads as full regardless of rounding — the beat is showing
-  // what it was worth, not where the caret got to.
-  const filled = landed ? 100 : line ? (typed / line.text.length) * 100 : 0;
+function Fighter({
+  round,
+  slot,
+  max,
+  hitBy,
+  live,
+}: {
+  round: RoundState;
+  slot: PlayerSlot;
+  max: number;
+  hitBy: LineOutcome | null;
+  live: boolean;
+}) {
+  const { hp, momentum, specialArmed } = round.players[slot];
+  const mirrored = slot === 1;
+  const ready = momentum >= MOMENTUM_CHARGES_FOR_SPECIAL;
+  const name = FIGHTER_NAME[slot];
 
   return (
-    <div className="border-opponent/50 flex flex-col items-end gap-1.5 border-t-2 pt-2">
-      <span className="text-muted text-[11px] tracking-[0.18em] tabular-nums">
-        {landed ? (
-          <>
-            <span className="text-momentum font-extrabold">LANDED {outcome.damage}</span>
-            {" · RELOADING"}
-          </>
-        ) : line ? (
-          <>
-            {`TYPING · ${typed} / ${line.text.length}`}
-            {/* Never hue alone (SPEC §6.7): the count says it, not the colour. */}
-            {errors > 0 ? (
-              <span className="text-error">
-                {" "}
-                · {errors} ERROR{errors > 1 ? "S" : ""}
-              </span>
-            ) : null}
-          </>
-        ) : (
-          "CHOOSING"
-        )}
-      </span>
-      <div className="border-edge-soft bg-panel flex h-[6px] w-full flex-row-reverse border-2">
+    <div className="flex flex-col gap-1.5">
+      <div
+        role="meter"
+        aria-label={`${name} health`}
+        aria-valuemin={0}
+        aria-valuemax={max}
+        aria-valuenow={hp}
+        className={`bg-ground border-ground flex h-8 border-4 sm:h-11 ${mirrored ? "" : "justify-end"}`}
+      >
         <div
-          className={`${landed ? "bg-momentum" : "bg-opponent"} transition-[width] duration-100 ease-linear`}
-          style={{ width: `${Math.max(0, Math.min(100, filled))}%` }}
+          className={`${mirrored ? "bg-opponent" : "bg-you"} transition-[width] duration-200 ease-out`}
+          // The bar waits for the blow to arrive on stage.
+          style={{ width: `${(hp / max) * 100}%`, transitionDelay: `${hitBy ? CONTACT_MS[hitBy.tier] : 0}ms` }}
         />
+      </div>
+      <div className={`flex items-center gap-2 ${mirrored ? "flex-row-reverse" : ""}`}>
+        <span
+          className={`font-display bg-ground px-3 py-1 text-[clamp(0.8rem,1.5vw,1.2rem)] leading-tight ${mirrored ? "text-opponent" : "text-you"}`}
+        >
+          {name} <span className="text-text tabular-nums">{Math.round(hp)}</span>
+        </span>
+        <div
+          role="meter"
+          aria-label={`${name} momentum`}
+          aria-valuemin={0}
+          aria-valuemax={MOMENTUM_CHARGES_FOR_SPECIAL}
+          aria-valuenow={momentum}
+          className="bg-ground flex gap-1 p-1"
+        >
+          {Array.from({ length: MOMENTUM_CHARGES_FOR_SPECIAL }, (_pip, i) => (
+            <span key={i} className={`h-2.5 w-4 sm:w-8 ${i < momentum ? "bg-momentum" : "bg-edge"}`} />
+          ))}
+        </div>
+        {live && (ready || specialArmed) ? (
+          <span className="font-display bg-momentum text-ground px-2 py-1 text-[clamp(0.7rem,1.2vw,1rem)] leading-tight whitespace-nowrap">
+            {specialArmed ? "×1.8" : mirrored ? "READY" : "TAB"}
+          </span>
+        ) : null}
       </div>
     </div>
   );
 }
 
-/**
- * The countdown. Derived from `endsAt` and the round's start rather than
- * counted down, so it cannot drift away from the deadline the engine will
- * actually be judged against — and so a backgrounded tab that throttles the
- * interval catches up the moment it is looked at again.
- */
+/** Beside whoever was hit, timed to the hit, and never near the typing panel. */
+function Damage({ outcome, from }: { outcome: LineOutcome | null; from: PlayerSlot }) {
+  // The next deal clears the outcome about when a haymaker connects, so hold
+  // on to it here and let the animation decide when it leaves.
+  const [shown, setShown] = useState({ outcome, hit: 0 });
+  if (outcome && outcome !== shown.outcome) setShown({ outcome, hit: shown.hit + 1 });
+  if (!shown.outcome) return null;
+  return (
+    <span
+      key={shown.hit}
+      className={`font-display animate-hit text-momentum pointer-events-none absolute top-[34%] text-[clamp(2.5rem,7vw,6rem)] leading-none tabular-nums [text-shadow:0.06em_0.06em_0_var(--ground)] ${from === 0 ? "right-[4%]" : "left-[4%]"}`}
+      style={{ animationDelay: `${CONTACT_MS[shown.outcome.tier]}ms` }}
+    >
+      −{shown.outcome.damage}
+    </span>
+  );
+}
+
+/** Derived from the deadline, so it cannot drift from the one that counts. */
 function RoundClock({ round, startedAt }: { round: RoundState; startedAt: number | null }) {
   const [remaining, setRemaining] = useState(round.endsAt);
 
   useEffect(() => {
     if (startedAt === null || round.status === "over") return;
-
     const paint = () => setRemaining(Math.max(0, round.endsAt - (performance.now() - startedAt)));
-
     paint();
     const id = window.setInterval(paint, 100);
     return () => window.clearInterval(id);
   }, [round.endsAt, round.status, startedAt]);
 
-  const over = round.status === "over";
-  const seconds = Math.ceil((over ? 0 : remaining) / 1000);
-  // Under ten seconds the tenths start moving, which is the whole point of the
-  // last stretch of a round; above it they are noise.
+  const left = round.status === "over" ? 0 : remaining;
+  const seconds = Math.ceil(left / 1000);
   const label =
-    seconds >= 10
-      ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
-      : (Math.max(0, over ? 0 : remaining) / 1000).toFixed(1);
-
-  return (
-    <span
-      className={`text-[44px] leading-none font-extrabold tabular-nums tracking-[0.04em] ${
-        seconds <= 5 ? "text-error" : "text-momentum"
-      }`}
-    >
-      {label}
-    </span>
-  );
+    seconds >= 10 ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` : (left / 1000).toFixed(1);
+  return <span className={seconds <= 5 ? "text-error" : "text-momentum"}>{label}</span>;
 }

@@ -1,6 +1,6 @@
 # TypeFeud
 
-A two-player online typing game. Two stick figures have an argument that escalates
+A two-player online typing game. Two friends have an argument that escalates
 over three rounds — **debate → roast → fistfight** — and typing performance drives
 the outcome. All text is pre-authored; players are performers delivering lines, not
 authors composing them.
@@ -125,7 +125,7 @@ Do **not** build the game and then add multiplayer. From SPEC §8:
 | **2 — The Arc** | three-line choice, momentum, scripted ghost opponent, all three rounds | the escalation lands; HP/damage/timers tuned |
 | **3 — Multiplayer** | stand up `apps/server`, swap ghost's trace source for a live socket | two browser tabs play a full match |
 | **4 — Matchmaking + Cloudflare** | queue, rooms, reconnect, ghost fallback — built directly as Durable Objects | — |
-| **5 — Art** | Rive, animation states, backdrops, sound | — |
+| **5 — Art** | Three.js stage, animation states, sets, sound | — |
 | **6 — Clips** | replay storage, `/r/[matchId]`, GIF/MP4 export | — |
 | **7 — Content scale** | arenas 2 and 3 written, `responseTo` pairing | — |
 

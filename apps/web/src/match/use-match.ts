@@ -55,7 +55,8 @@ export interface MatchController {
   rematch: () => void;
 }
 
-export function useMatch(flags: DevFlags): MatchController | null {
+/** Null until `started`: the title screen holds the match back. */
+export function useMatch(flags: DevFlags, started: boolean): MatchController | null {
   const { tuning } = useTuning();
   const [browser, dispatch] = useReducer(browserReducer, null);
   const initialized = useRef(false);
@@ -94,11 +95,11 @@ export function useMatch(flags: DevFlags): MatchController | null {
   // Both SSR and first client render show only the existing arena reveal.
   // Storage never changes an already visible deal. Strict Mode initializes once.
   useEffect(() => {
-    if (initialized.current) return;
+    if (!started || initialized.current) return;
     initialized.current = true;
     history.current = createHistoryStore(() => window.localStorage);
     dispatch({ type: "initialize", now: performance.now(), setup: setup() });
-  }, [setup]);
+  }, [setup, started]);
 
   useEffect(() => {
     if (!session || phase === "results" || JSON.stringify(tuning) === JSON.stringify(session.tuning)) return;

@@ -11,6 +11,12 @@ describe("parseDevFlags", () => {
     expect(parseDevFlags({ round: "3" }).round).toBe("fight");
   });
 
+  it("skips the title screen when a round is named", () => {
+    expect(parseDevFlags({}).title).toBe(true);
+    expect(parseDevFlags({ round: "3" }).title).toBe(false);
+    expect(parseDevFlags({ round: "9" }).title).toBe(true);
+  });
+
   it("falls back rather than throwing on nonsense", () => {
     expect(parseDevFlags({ round: "9" }).round).toBe(DEFAULT_FLAGS.round);
     expect(parseDevFlags({ tier: "uppercut" }).tier).toBe(DEFAULT_FLAGS.tier);

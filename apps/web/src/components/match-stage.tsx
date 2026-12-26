@@ -1,269 +1,132 @@
 "use client";
 
 /**
- * The match, phase by phase. SPEC §2.1 and the Match flow artboard.
+ * The whole screen: the stage above, the words below. SPEC §2.1, §6.1.
  *
- * All of the state lives in `useMatch`; this decides what is on screen for the
- * phase it is in. The HUD stays mounted across rounds and intermissions so the
- * HP bars and the round title are continuous — only the lower two thirds swap.
+ * All match state lives in `useMatch`. The stage canvas stays mounted from the
+ * title to the ending, so every change of scene is one continuous place.
  */
 
-import { arenas, tauntsFor, type Taunt } from "@typefeud/content";
-import {
-  INTERMISSION_DURATION_MS,
-  roundResult,
-  startingHp,
-  type RoundName,
-  type RoundResult,
-  type RoundState,
-} from "@typefeud/game";
-import { useEffect, useState } from "react";
+import { tauntsFor } from "@typefeud/content";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DevFlags } from "@/dev/flags";
 import { TuningPanel } from "@/dev/tuning";
-import { useMatch } from "@/match/use-match";
-import { applyTauntKey, emptyTauntProgress } from "@/match/taunt";
+import { RoundVerdict, SentBubble, TauntPanel } from "@/components/intermission";
 import { MatchEnd } from "@/components/match-end";
 import { MatchHud } from "@/components/match-hud";
-import { TriggerRound } from "@/components/trigger-round";
-import { TypingStage } from "@/components/typing-stage";
+import { StageCanvas } from "@/components/stage-canvas";
+import { TitleScreen } from "@/components/title-screen";
+import { TypingPanel } from "@/components/typing-panel";
+import type { MatchState } from "@/match/machine";
+import { useMatch } from "@/match/use-match";
+import { stageView, titleView, type FinalAct } from "@/stage/cues";
+import { useMuted } from "@/stage/preferences";
+import { CONTACT_MS, KNOCKOUT_MS, TIME_UP_MS } from "@/stage/timing";
 
 const TAUNT_OPTIONS = tauntsFor("group_chat").slice(0, 3);
 
 export function MatchStage({ flags }: { flags: DevFlags }) {
-  const controller = useMatch(flags);
-  if (!controller) {
-    return (
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-7 p-5 sm:p-10">
-        <TuningPanel />
-        <ArenaReveal />
-      </main>
-    );
-  }
-  const { match, stats, sendTaunt, rematch } = controller;
-  const { phase, round, generation, lineOutcome, lastKeyAt, roundStartedAt } = match;
-  // Slot 0 throughout: this is the local player's surface. The opponent's half
-  // of every one of these pairs is read by the HUD's activity strip instead.
-  const opponentName = flags.bot ? "GHOST" : "OPPONENT";
+  const [started, setStarted] = useState(!flags.title);
+  const start = useCallback(() => setStarted(true), []);
+  const controller = useMatch(flags, started);
+  const match = controller?.match ?? null;
+  const act = useFinalAct(match);
+  const view = useMemo(() => (match ? stageView(match, act) : titleView), [match, act]);
+  const playing = match?.phase === "round" || match?.phase === "intermission";
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-7 p-5 sm:p-10">
+    <main className="flex h-dvh min-h-[36rem] flex-col overflow-hidden">
       <TuningPanel />
-
-      {phase === "arena" ? <ArenaReveal /> : null}
-
-      {phase === "round" || phase === "intermission" ? (
-        <MatchHud
-          round={round}
-          startedAt={roundStartedAt}
-          opponentName={opponentName}
-          live={phase === "round"}
-          opponentOutcome={lineOutcome[1]}
-          showOpponentActivity={flags.bot && phase === "round"}
-        />
-      ) : null}
-
-      {phase === "round" ? (
-        round.round === "trigger" ? (
-          <TriggerRound round={round} />
-        ) : (
-          <TypingStage
-            key={generation[0]}
-            round={round}
-            outcome={lineOutcome[0]}
-            lastKeyAt={lastKeyAt[0]}
-            flags={flags}
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <StageCanvas view={view} />
+        {started ? null : <TitleScreen onStart={start} />}
+        {match && (playing || (match.phase === "results" && (act === "blow" || act === "time"))) ? (
+          <MatchHud
+            round={match.round}
+            startedAt={match.roundStartedAt}
+            outcomes={match.lineOutcome}
+            live={match.phase === "round"}
           />
-        )
-      ) : null}
-
-      {phase === "intermission" ? (
-        <Intermission
-          round={round}
-          results={match.results}
-          next={match.pending?.round ?? null}
-          opponentName={opponentName}
-          sentTaunt={match.taunts[0]}
-          onSend={sendTaunt}
+        ) : null}
+        {match?.phase === "intermission" ? <RoundVerdict round={match.round} results={match.results} /> : null}
+        {match?.phase === "intermission" && match.taunts[0] ? <SentBubble taunt={match.taunts[0]} /> : null}
+        {match?.phase === "results" && (act === "knockout" || act === "time") ? (
+          <p
+            className={`font-display animate-damage pointer-events-none absolute inset-x-0 text-center leading-none [text-shadow:0.05em_0.05em_0_var(--ground)] ${act === "knockout" ? "text-error bottom-[6%] text-[clamp(5rem,19vw,17rem)]" : "text-momentum top-[36%] text-[clamp(4rem,12vw,10rem)]"}`}
+          >
+            {act === "knockout" ? "K.O." : "TIME"}
+          </p>
+        ) : null}
+        {match?.outcome && act === "ending" ? (
+          <MatchEnd outcome={match.outcome} playerStats={controller!.stats} onRematch={controller!.rematch} />
+        ) : null}
+        <MuteButton />
+      </div>
+      {match?.phase === "round" ? (
+        <TypingPanel
+          key={match.generation[0]}
+          round={match.round}
+          outcome={match.lineOutcome[0]}
+          lastKeyAt={match.lastKeyAt[0]}
         />
       ) : null}
-
-      {phase === "results" && match.outcome ? (
-        <MatchEnd outcome={match.outcome} opponentName={opponentName} playerStats={stats} onRematch={rematch} />
+      {match?.phase === "intermission" ? (
+        <TauntPanel options={TAUNT_OPTIONS} sent={match.taunts[0]} onSend={controller!.sendTaunt} />
       ) : null}
     </main>
   );
 }
 
-/** SPEC §2.1 — 3 seconds that set the topic before anyone types. */
-function ArenaReveal() {
-  const arena = arenas()[0] ?? "group chat";
-
-  return (
-    <div className="flex flex-col items-center gap-4 py-24">
-      <span className="text-muted text-xs tracking-[0.32em] uppercase">arena</span>
-      <span className="text-[44px] leading-none font-extrabold tracking-[0.16em] uppercase">
-        {arena.replace(/_/g, " ")}
-      </span>
-    </div>
-  );
-}
-
-/**
- * The beat between rounds. SPEC §2.1 gives it 10 seconds and SPEC §2.9 gives it
- * a three-line canned taunt exchange.
- *
- * The carry line matters more than it looks: it is the only place the player
- * learns why round 3 opens above 100 HP.
- */
-function Intermission({
-  round,
-  results,
-  next,
-  opponentName,
-  sentTaunt,
-  onSend,
-}: {
-  round: RoundState;
-  results: RoundResult[];
-  next: RoundName | null;
-  opponentName: string;
-  sentTaunt: { id: string; text: string } | null;
-  onSend: (taunt: Taunt) => void;
-}) {
-  const result = roundResult(round);
-  if (!result) return null;
-
-  const carry = startingHp("fight", results, 0) - startingHp("fight", [], 0);
-  const took = result.winner === null ? "NOBODY TAKES IT" : result.winner === 0 ? "YOU TAKE IT" : "THEY TAKE IT";
-
-  return (
-    <div className="flex flex-col items-center gap-3 py-8">
-      <span
-        className={`text-[26px] font-extrabold tracking-[0.16em] ${
-          result.winner === 0 ? "text-you" : result.winner === 1 ? "text-opponent" : "text-muted"
-        }`}
-      >
-        {took}
-      </span>
-      <span className="text-muted tabular-nums">
-        {result.hp[0]} — {result.hp[1]}
-        {carry > 0 ? ` · +${carry} HP into the fight` : ""}
-      </span>
-      <TauntExchange options={TAUNT_OPTIONS} sent={sentTaunt} opponentName={opponentName} onSend={onSend} />
-      {next ? <NextRoundIn next={next} /> : null}
-    </div>
-  );
-}
-
-function TauntExchange({
-  options,
-  sent,
-  opponentName,
-  onSend,
-}: {
-  options: Taunt[];
-  sent: { id: string; text: string } | null;
-  opponentName: string;
-  onSend: (taunt: Taunt) => void;
-}) {
-  const [progress, setProgress] = useState(emptyTauntProgress);
+/** Lets the last blow arrive before the knockout, and the knockout before the ending. */
+function useFinalAct(match: MatchState | null): FinalAct {
+  const over = match?.phase === "results";
+  const knockedOut = over && match.outcome?.winner != null && match.round.players.some(({ hp }) => hp <= 0);
+  const contact = match
+    ? Math.max(0, ...match.lineOutcome.map((outcome) => (outcome ? CONTACT_MS[outcome.tier] : 0)))
+    : 0;
+  const [passed, setPassed] = useState<0 | 1 | 2>(0);
 
   useEffect(() => {
-    if (sent) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      if (event.target instanceof HTMLElement && event.target.matches("input, textarea, button")) return;
-      const key = event.key === "Backspace" ? "\b" : event.key;
-      const result = applyTauntKey(options, progress, key);
-      if (result.progress === progress) return;
-      event.preventDefault();
-      setProgress(result.progress);
-      if (result.sent) onSend(result.sent);
+    if (!over) return;
+    const first = knockedOut ? contact + 60 : TIME_UP_MS;
+    const timers = [
+      window.setTimeout(() => setPassed(1), first),
+      window.setTimeout(() => setPassed(2), knockedOut ? first + KNOCKOUT_MS : first),
+    ];
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      setPassed(0);
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onSend, options, progress, sent]);
+  }, [over, knockedOut, contact]);
 
-  if (sent) {
-    return (
-      <div className="mt-6 grid w-full grid-cols-1 sm:grid-cols-2" aria-live="polite">
-        <div className="border-you bg-panel relative col-start-1 border-2 p-5 sm:col-start-2 sm:p-6">
-          <span className="text-you mb-3 block text-[10px] font-bold tracking-[0.18em]">
-            DELIVERED TO {opponentName}
-          </span>
-          <p className="text-base leading-relaxed sm:text-lg">{sent.text}</p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-6 flex w-full flex-col gap-3">
-      <span className="text-muted text-center text-[10px] tracking-[0.2em]">PICK A TAUNT · TYPE TO SEND</span>
-      {options.map((option, optionIndex) => {
-        const selected = progress.selected === optionIndex;
-        const dimmed = progress.selected !== null && !selected;
-        return (
-          <div
-            key={option.id}
-            className={`border-edge bg-panel flex gap-4 border-2 px-4 py-3 transition-opacity sm:px-5 sm:py-4 ${dimmed ? "opacity-25" : ""}`}
-          >
-            <span className="text-muted text-xs font-bold tabular-nums">{optionIndex + 1}</span>
-            <p className="text-sm leading-relaxed sm:text-base">
-              {option.text.split("").map((character, index) => {
-                const typed = selected && index < progress.typed.length;
-                const wrong = typed && progress.wrongIndices.includes(index);
-                const current = selected && index === progress.typed.length;
-                return (
-                  <span
-                    key={index}
-                    className={
-                      wrong
-                        ? "text-error underline"
-                        : typed
-                          ? "text-you"
-                          : current
-                            ? "text-text border-momentum border-b-2"
-                            : progress.selected === null
-                              ? "text-text"
-                              : "text-muted"
-                    }
-                  >
-                    {typed ? progress.typed[index] : character}
-                  </span>
-                );
-              })}
-            </p>
-          </div>
-        );
-      })}
-    </div>
-  );
+  if (passed === 2 || (passed === 1 && !knockedOut)) return "ending";
+  if (passed === 1) return "knockout";
+  return knockedOut ? "blow" : "time";
 }
 
-/**
- * How long until the next round. Counted from mount rather than from a
- * timestamp on the state, because this component mounts exactly when the
- * intermission begins and unmounts when it ends — the same beat `useMatch`
- * has already scheduled the transition for.
- *
- * Like the round clock, this paints a number and touches nothing.
- */
-function NextRoundIn({ next }: { next: RoundName }) {
-  const [remaining, setRemaining] = useState(INTERMISSION_DURATION_MS);
-
-  useEffect(() => {
-    const startedAt = performance.now();
-    const id = window.setInterval(
-      () => setRemaining(Math.max(0, INTERMISSION_DURATION_MS - (performance.now() - startedAt))),
-      100,
-    );
-    return () => window.clearInterval(id);
-  }, []);
-
+function MuteButton() {
+  const [muted, toggle] = useMuted();
   return (
-    <span className="text-muted mt-6 text-[11px] tracking-[0.2em] uppercase">
-      {next} in {Math.ceil(remaining / 1000)}
-    </span>
+    <button
+      type="button"
+      aria-label="Sound"
+      aria-pressed={!muted}
+      // Keep focus on the page: the next key belongs to the fight.
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={toggle}
+      className="bg-ground absolute bottom-3 left-3 cursor-pointer p-2.5 focus-visible:outline-4 focus-visible:outline-white"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="h-6 w-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        aria-hidden="true"
+      >
+        <path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" />
+        <path d={muted ? "M17 9l5 6M22 9l-5 6" : "M17 8c2 2 2 6 0 8M20 5c4 4 4 10 0 14"} />
+      </svg>
+    </button>
   );
 }

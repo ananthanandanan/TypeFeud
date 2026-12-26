@@ -10,6 +10,7 @@
  *   ?round=3   open the match at a round (0 trigger, 1 debate, 2 roast, 3 fight).
  *              The sequence runs on from there, so ?round=2 still ends at the
  *              fight — it seeds where the match starts, it does not pin it.
+ *              Naming a round also skips the title screen.
  *   ?tier=     deal all three options from one tier (jab | combo | haymaker),
  *              for testing a tier in isolation. Unset means a real choice.
  *   ?tuning=1  open the tuning panel on load (it also toggles with `)
@@ -22,6 +23,8 @@ export const ROUND_BY_NUMBER: readonly RoundName[] = ["trigger", "debate", "roas
 export interface DevFlags {
   bot: boolean;
   round: RoundName;
+  /** open on the title screen rather than straight into the match */
+  title: boolean;
   /** unset in normal play — the three-line choice deals one of each tier */
   tier?: Tier;
   tuning: boolean;
@@ -30,6 +33,7 @@ export interface DevFlags {
 export const DEFAULT_FLAGS: DevFlags = {
   bot: true,
   round: "debate",
+  title: true,
   tier: undefined,
   tuning: false,
 };
@@ -56,6 +60,7 @@ export function parseDevFlags(params: RawParams): DevFlags {
   return {
     bot: boolFlag(params.bot, DEFAULT_FLAGS.bot),
     round: round ?? DEFAULT_FLAGS.round,
+    title: round === undefined,
     tier: tier === "jab" || tier === "combo" || tier === "haymaker" ? tier : undefined,
     tuning: boolFlag(params.tuning),
   };
