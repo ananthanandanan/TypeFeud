@@ -28,6 +28,18 @@ export function activeLine(player: PlayerState): Line | null {
   return player.options.find((option) => option.id === player.progress!.lineId) ?? null;
 }
 
+/**
+ * Where a word-delete from `index` lands: back over any spaces, then the word.
+ * Measured on the authored line, not the keys pressed, so a typo in place of a
+ * space never takes two words with it.
+ */
+export function wordStart(text: string, index: number): number {
+  let start = index;
+  while (start > 0 && text[start - 1] === " ") start--;
+  while (start > 0 && text[start - 1] !== " ") start--;
+  return start;
+}
+
 /** Errors still standing at this instant. Repaired characters are not counted. */
 export function uncorrectedErrors(progress: LineProgress): number {
   return progress.wrongIndices.length;

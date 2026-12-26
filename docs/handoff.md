@@ -1,10 +1,11 @@
 # Handoff
 
 The game has a new look: a Three.js stage with two chat-bubble fighters, Mo and
-Dee. It covers title, all three rounds, knockout and ending, against the ghost.
-Match rules, `packages/game`, wire schemas and stored data are unchanged.
+Dee. It covers title, all three rounds, knockout and ending, against a ghost with three
+difficulty levels. Shortcuts, word delete and 90 roast and fight lines are in.
+Match rules, wire schemas and stored data are unchanged.
 
-**Branch:** `feat/chat-bubble-stage`, committed locally, not pushed
+**Branch:** `main`
 **Last updated:** 2026-12-27
 
 ## How it fits together
@@ -35,17 +36,17 @@ give each prop a spot.
 - `toon` sets `shadowSide: FrontSide`. Without it every body sits in the shadow of
   its own outline.
 
-## Waiting on the user
+- The ghost's schedule must start from the deal, not the round (`startAt` in
+  `use-match.ts`). Until 2026-12-27 it did not, and every ghost line after the first
+  landed about half a second after the last.
 
-`packages/content/drafts/groupchat-roast.json` and `groupchat-fight.json` hold 45
-draft lines each (20 jab, 15 combo, 10 haymaker). They pass the validator but
-nobody has reviewed them, and the folder is git-ignored. Until they are approved
-and moved to `pool/`, the roast and fight use debate lines, and exhausted tiers
-repeat. `pool.ts` needs an import for each file.
+## Open question: knockouts are rare
+
+With the ghost fixed, an unanswered HARD ghost deals about 48 of 100 HP in the
+60-second fight, NORMAL 23, EASY 12 (60 simulated matches each). Most fights will end
+on the clock, so players rarely see the knockout. This is the first job for #12.
 
 ## Next
 
-1. Review the drafts, then promote them (#11).
-2. #10 accessibility: reduced motion, mute and focus are in; the font option is not.
-3. #12 tuning, with stage timing included.
-4. #13 rooms and #14 live multiplayer.
+`docs/roadmap.md` has the order through to launch. Next up is #12, then putting the
+solo game on Cloudflare.

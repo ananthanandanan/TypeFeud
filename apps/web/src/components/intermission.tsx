@@ -6,10 +6,18 @@
  */
 
 import type { Taunt } from "@typefeud/content";
-import { INTERMISSION_DURATION_MS, roundResult, startingHp, type RoundResult, type RoundState } from "@typefeud/game";
+import {
+  BACKSPACE,
+  INTERMISSION_DURATION_MS,
+  roundResult,
+  startingHp,
+  type RoundResult,
+  type RoundState,
+} from "@typefeud/game";
 import { useEffect, useState } from "react";
 import { FIGHTER_NAME } from "@/components/match-hud";
 import { Panel } from "@/components/typing-panel";
+import { eraseCount, eraseUnit } from "@/match/erase";
 import { applyTauntKey, emptyTauntProgress } from "@/match/taunt";
 import type { SentTaunt } from "@/match/machine";
 
@@ -57,9 +65,21 @@ export function TauntPanel({
   useEffect(() => {
     if (sent) return;
     const onKey = (event: KeyboardEvent) => {
+      const unit = eraseUnit(event);
+      if (unit) {
+        const chosen = progress.selected === null ? undefined : options[progress.selected];
+        if (!chosen) return;
+        event.preventDefault();
+        let next = progress;
+        for (let left = eraseCount(unit, chosen.text, progress.typed.length); left > 0; left--) {
+          next = applyTauntKey(options, next, BACKSPACE).progress;
+        }
+        setProgress(next);
+        return;
+      }
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.target instanceof HTMLElement && event.target.matches("input, textarea, button")) return;
-      const key = event.key === "Backspace" ? "\b" : event.key;
+      const key = event.key === "Backspace" ? BACKSPACE : event.key;
       const result = applyTauntKey(options, progress, key);
       if (result.progress === progress) return;
       event.preventDefault();

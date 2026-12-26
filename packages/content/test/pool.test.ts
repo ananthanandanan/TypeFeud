@@ -21,6 +21,20 @@ describe("content pool", () => {
   }
 });
 
+describe("the combined pool", () => {
+  it("has no duplicates across files", () => {
+    expect(validatePool(POOL)).toEqual([]);
+  });
+
+  it("gives every round its own three tiers", () => {
+    for (const round of ["debate", "roast", "fight"] as const) {
+      for (const tier of ["jab", "combo", "haymaker"] as const) {
+        expect(linesFor({ round, tier }).length).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
 describe("validatePool", () => {
   it("catches a wordCount that disagrees with the text", () => {
     const issues = validatePool([

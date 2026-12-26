@@ -94,7 +94,7 @@ The single most important interaction in the game. Both branches must stay viabl
 
 - Typing a wrong character does **not** block progress. The character is marked wrong, the player continues.
 - Each uncorrected error: **−15% outgoing damage** on that line (floor 40%) and **2 self-damage** (the figure stumbles).
-- Backspacing to repair costs only **time** — no damage penalty.
+- Backspacing to repair costs only **time** — no damage penalty. Option/Ctrl+Backspace deletes a word and Cmd+Backspace the line; both expand to single backspaces before the engine, so replays hold one kind.
 - In-flight progress carries the **keys the player actually pressed**, not just the indices they got wrong. §6.2 requires a wrong character to stay on screen as typed, which is not recoverable from the line plus an error count. This is local render state and never goes on the wire — progress snapshots stay `{lineId, charIndex, errors}` (§4.3).
 
 The result: every typo is a live decision. *Am I far enough ahead to afford the repair?* This deliberately rhymes with the jab/haymaker decision — the game should feel like it asks one kind of question in several places.
@@ -466,9 +466,11 @@ the trace: a repair costs three keystrokes and no damage, an error left standing
 costs damage and the momentum meter, which is invariant 6 seen from the other
 side of the net.
 
-Skill selection is deferred. There is no store of the player's recent WPM until
-the results task, so T-07 ships three profiles near `PAR_WPM` and picks among
-them by seed. The ghost's constants live in `apps/web/src/match/ghost.ts` and
+**Difficulty.** The player picks EASY, NORMAL or HARD (about 32, 48 and 68 WPM),
+kept in localStorage and defaulting to NORMAL. A level scales the pace of the three
+profiles and how long the ghost reads before it types; damage rules never change.
+Each deal is scheduled from the moment it is dealt. Matching the ghost to the
+player's recent WPM automatically is still open. The ghost's constants live in `apps/web/src/match/ghost.ts` and
 deliberately not in `Tuning`: invariant 1 keeps `packages/game` pure, and a pure
 damage engine has no business knowing a bot exists.
 
@@ -599,7 +601,7 @@ replay. Rematch creates a fresh session and seed while retaining recent history.
 - Sound can be muted; the choice is kept in localStorage
 - Dyslexia-friendly font option
 - No red/green-only signalling — pair colour with underline/weight
-- Full keyboard navigation; the game is already keyboard-first
+- Full keyboard navigation; the game is already keyboard-first. `1` `2` `3` pick difficulty, `Esc` twice restarts, `R` is rematch, and each key is drawn on its button
 
 ---
 
@@ -697,7 +699,7 @@ Arenas 2 and 3 fully written. `responseTo` reactive pairing.
 
 ## 10. Phase 2 — Cloudflare Deployment
 
-Executed at **Milestone 4**, not before. Milestones 1–3 run on plain Node + `ws` on localhost.
+Rooms and queue are ported at **Milestone 4**, not before. The solo game has no server, so `apps/web` alone can go to Workers earlier; `docs/roadmap.md` has the order.
 
 ### 10.1 Why Cloudflare for this specific game
 
@@ -787,8 +789,10 @@ Step 9 matters. Losing fast local iteration to gain production parity is a bad t
 
 ### 10.8 Cost
 
-- Workers Paid: **$5/mo** (Durable Objects require it)
-- DO duration: a 4-minute match with two sockets is a fraction of a cent
+- **Free plan to start.** It includes SQLite-backed Durable Objects ([pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/), checked 2026-12-27)
+- The free limit that binds first is duration, 13,000 GB-s a day: about 380 matches of 4.5 minutes at 128 MB each
+- Free Workers get 10ms CPU per request ([limits](https://developers.cloudflare.com/workers/platform/limits/)). Measure the page render against it before relying on Free
+- Workers Paid is **$5/mo** once either limit is reached
 - R2: generous free tier; replay traces are small JSON
 - Realistically **under $20/mo until several thousand daily matches**
 

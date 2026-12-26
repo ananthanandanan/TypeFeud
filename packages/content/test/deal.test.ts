@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dealThree, TIERS } from "../src/deal";
-import { linesFor } from "../src/pool";
+import { linesFor, POOL } from "../src/pool";
 
 /** A fixed `rng` makes a deal reproducible — which is the whole point of the parameter. */
 const fixed =
@@ -48,8 +48,8 @@ describe("dealThree", () => {
   });
 
   it("falls back to another round when this one has no lines authored", () => {
-    // Only the group chat debate is written so far (T-11 writes the rest).
-    const dealt = dealThree({ round: "fight" }, [], fixed(0));
+    const pool = POOL.filter((line) => line.round !== "fight");
+    const dealt = dealThree({ round: "fight" }, [], fixed(0), { pool });
     expect(dealt.map((line) => line.tier)).toEqual([...TIERS]);
   });
 

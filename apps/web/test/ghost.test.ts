@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { POOL, type ContentPool } from "@typefeud/content";
 import { DEFAULT_TUNING, type Line, type ReplaySetup } from "@typefeud/game";
-import { GHOST_SNAPSHOT_INTERVAL_MS, GHOST_TRACES, buildGhostSchedule, ghostSeed } from "../src/match/ghost";
+import { GHOST_SNAPSHOT_INTERVAL_MS, GHOST_TRACES, buildGhostSchedule, ghostSeed, tracesFor } from "../src/match/ghost";
 import { advanceSession, createSession, replaySession } from "../src/match/session";
 
 const options: [Line, Line, Line] = [
@@ -15,7 +15,7 @@ const options: [Line, Line, Line] = [
   },
 ];
 
-const build = (seed: number, from = options) => buildGhostSchedule({ seed, options: from });
+const build = (seed: number, from = options) => buildGhostSchedule({ seed, options: from, startAt: 0 });
 
 describe("the ghost schedule", () => {
   it("is a pure function of its seed", () => {
@@ -68,7 +68,7 @@ describe("the ghost schedule", () => {
     // A 300 WPM trace types faster than it can report, which is exactly the
     // case where snapshots must lose detail rather than queue up.
     const fast = { ...GHOST_TRACES[0]!, wpm: 300, errorRate: 0, repairRate: 0 };
-    const { events } = buildGhostSchedule({ seed: 5, options, traces: [fast] });
+    const { events } = buildGhostSchedule({ seed: 5, options, startAt: 0, traces: [fast] });
     const line = options.find((option) => option.id === events[0]!.progress.lineId)!;
     expect(events.length).toBeLessThan(line.text.length);
   });
@@ -82,6 +82,19 @@ describe("the ghost schedule", () => {
       expect(observed).toBeGreaterThan(trace.wpm * 0.55);
       expect(observed).toBeLessThan(trace.wpm * 1.35);
     }
+  });
+
+  it("starts a later deal from when it was dealt, not from the round", () => {
+    const { line, trace, events } = buildGhostSchedule({ seed: 3, options, startAt: 20_000 });
+    expect(events[0]!.dueAt).toBeGreaterThan(20_000);
+    const typing = events.at(-1)!.dueAt - 20_000;
+    expect(line.text.length / 5 / (typing / 60_000)).toBeLessThan(trace.wpm * 1.35);
+  });
+
+  it("types slower on easier levels", () => {
+    const pace = (level: "easy" | "normal" | "hard") => Math.max(...tracesFor(level).map((trace) => trace.wpm));
+    expect(pace("easy")).toBeLessThan(pace("normal"));
+    expect(pace("normal")).toBeLessThan(pace("hard"));
   });
 
   it("leaves some errors standing and repairs others", () => {
@@ -133,6 +146,7 @@ function playGhost(rounds = 4) {
       const { events } = buildGhostSchedule({
         seed: ghostSeed(setup.seed, state.match.round.round, generation),
         options: state.match.round.players[1].options,
+        startAt: now - started,
       });
       for (const event of events) {
         state = advanceSession(
@@ -203,6 +217,7 @@ describe("the committed pool", () => {
     const schedule = buildGhostSchedule({
       seed: ghostSeed(setup.seed, "debate", 0),
       options: real.match.round.players[1].options,
+      startAt: 0,
     });
     expect(schedule.events.at(-1)?.progress.charIndex).toBe(schedule.line.text.length);
   });

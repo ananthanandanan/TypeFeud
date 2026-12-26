@@ -1,0 +1,407 @@
+[
+  {
+    "id": "groupchat-roast-jab-001",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "You type with one finger.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-002",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Your group name is still \"Untitled.\"",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-003",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Even autocorrect gave up on you.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-004",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Nobody asked for the voice memo.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-005",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Bro peaked in the family chat.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-006",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Your comebacks need a loading bar.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-007",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Grandma texts faster than you.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-008",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "I've seen stronger opinions on yogurt.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-009",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "You clap when the plane lands.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-010",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Delete that before your mom sees.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-011",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Your best joke was a repost.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-012",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Who hurt your punctuation?",
+    "wordCount": 4,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-013",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Keep going, my battery is bored.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-014",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Sit down, you're on mute.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-015",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Your playlist has ads in it.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-016",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Text me when you're funny.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-017",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Zero likes, and one was yours.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-018",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Honestly, the typing dots were better.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-019",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Read the room, then leave it.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-jab-020",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "jab",
+    "text": "Congratulations on finding the caps lock.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-001",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "You send \"haha\" with a straight face and we can all hear it.",
+    "wordCount": 13,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-002",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Your profile picture is from three phones and two haircuts ago.",
+    "wordCount": 11,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-003",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "I muted you in March and my skin has never looked better.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-004",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Every time you start typing, the whole chat goes to make tea.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-005",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Nobody has ever screenshotted one of your messages for a good reason.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-006",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Bold of you to talk when your alarm has eleven snoozes.",
+    "wordCount": 11,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-007",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "The last time you were early, it was to leave.",
+    "wordCount": 10,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-008",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Somewhere out there, a waiter still remembers you asking for separate checks.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-009",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Whenever you say five minutes, a geologist somewhere starts taking notes.",
+    "wordCount": 11,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-010",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Do you rehearse these, or is this what the drafts folder rejected?",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-011",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Honey, your hot takes have been in the fridge since Tuesday.",
+    "wordCount": 11,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-012",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "All your stories start with \"so basically\" and never get to basically.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-013",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Please stop replying \"this\" to messages that you wrote yourself.",
+    "wordCount": 10,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-014",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Calling you the funny friend was a team building exercise.",
+    "wordCount": 10,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-combo-015",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "combo",
+    "text": "Even your phone case is trying to protect something else.",
+    "wordCount": 10,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-001",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "You are the human version of a voice message that is four minutes long and starts with eleven seconds of breathing.",
+    "wordCount": 21,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-002",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "If confidence paid rent you would own the building, but it does not, and you still owe me for the pizza.",
+    "wordCount": 21,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-003",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "We made a second group chat without you, and then a third one to talk about how peaceful the second one is.",
+    "wordCount": 22,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-004",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "Your whole personality is a trailer for a movie that got delayed twice and then came out straight to a plane.",
+    "wordCount": 21,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-005",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "I have watched you type for six minutes and send one letter, and somehow it was still the wrong letter.",
+    "wordCount": 20,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-006",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "The only thing you have ever finished is my fries, and you announced that you were not hungry before you did it.",
+    "wordCount": 22,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-007",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "Nobody has ever left a party because of you, but several people have hidden in the kitchen until you found your coat.",
+    "wordCount": 22,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-008",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "Every plan you have ever made died in this chat, and we should put up a small plaque with all their names on it.",
+    "wordCount": 24,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-009",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "Asking you to pick a restaurant is like asking a cloud to hold a ladder, except that the cloud would at least show up.",
+    "wordCount": 24,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-roast-haymaker-010",
+    "arena": "group_chat",
+    "round": "roast",
+    "tier": "haymaker",
+    "text": "Do not talk to me about effort when your birthday message to me was a thumbs up on somebody else's birthday message.",
+    "wordCount": 22,
+    "tags": ["texting"]
+  }
+]

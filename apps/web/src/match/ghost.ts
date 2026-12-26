@@ -56,11 +56,7 @@ export interface GhostTrace {
   repairRate: number;
 }
 
-/**
- * One moderate profile, as SPEC §4.8's launch bot would want — near PAR_WPM so
- * the fight is winnable but not free. Skill selection is deferred: there is no
- * store of the player's recent WPM until the results task (#9).
- */
+/** Authored at full pace, which is HARD. SPEC §4.8. */
 export const GHOST_TRACES: readonly GhostTrace[] = [
   {
     id: "steady-62",
@@ -84,6 +80,19 @@ export const GHOST_TRACES: readonly GhostTrace[] = [
     repairRate: 0.45,
   },
 ];
+
+export const DIFFICULTIES = ["easy", "normal", "hard"] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+/** Share of the authored pace: about 32, 48 and 68 WPM. */
+const PACE: Record<Difficulty, number> = { easy: 0.47, normal: 0.7, hard: 1 };
+
+/** How long the ghost looks at its three lines before it starts one. */
+export const READING_MS: Record<Difficulty, number> = { easy: 1_600, normal: 1_000, hard: 500 };
+
+export function tracesFor(difficulty: Difficulty): GhostTrace[] {
+  return GHOST_TRACES.map((trace) => ({ ...trace, wpm: trace.wpm * PACE[difficulty] }));
+}
 
 /** One snapshot and when it is due, in ms since round start. */
 export interface TimedGhostSnapshot {
@@ -126,9 +135,9 @@ export function ghostSeed(seed: number, round: RoundName, generation: number): n
 export function buildGhostSchedule(input: {
   seed: number;
   options: readonly [Line, Line, Line];
-  /** ms since round start at which the ghost begins reading */
-  startAt?: number;
-  /** the profiles to choose from; #9 is what will narrow this by player WPM */
+  /** ms since round start at which the ghost begins typing this deal */
+  startAt: number;
+  /** the profiles to choose from */
   traces?: readonly GhostTrace[];
 }): GhostSchedule {
   let state = input.seed >>> 0;
@@ -142,7 +151,7 @@ export function buildGhostSchedule(input: {
   const trace = traces[Math.floor(random() * traces.length)] ?? traces[0]!;
   const line = input.options[Math.floor(random() * input.options.length)] ?? input.options[0];
 
-  return { line, trace, events: snapshots(keystrokes(line, trace, random, input.startAt ?? 0), line) };
+  return { line, trace, events: snapshots(keystrokes(line, trace, random, input.startAt), line) };
 }
 
 /** One entry per keystroke: where the ghost's progress stood after it. */

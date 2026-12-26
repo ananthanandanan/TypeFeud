@@ -14,13 +14,14 @@ import { TuningPanel } from "@/dev/tuning";
 import { RoundVerdict, SentBubble, TauntPanel } from "@/components/intermission";
 import { MatchEnd } from "@/components/match-end";
 import { MatchHud } from "@/components/match-hud";
+import { RestartButton } from "@/components/shortcuts";
 import { StageCanvas } from "@/components/stage-canvas";
 import { TitleScreen } from "@/components/title-screen";
 import { TypingPanel } from "@/components/typing-panel";
 import type { MatchState } from "@/match/machine";
 import { useMatch } from "@/match/use-match";
 import { stageView, titleView, type FinalAct } from "@/stage/cues";
-import { useMuted } from "@/stage/preferences";
+import { useDifficulty, useMuted } from "@/stage/preferences";
 import { CONTACT_MS, KNOCKOUT_MS, TIME_UP_MS } from "@/stage/timing";
 
 const TAUNT_OPTIONS = tauntsFor("group_chat").slice(0, 3);
@@ -28,7 +29,8 @@ const TAUNT_OPTIONS = tauntsFor("group_chat").slice(0, 3);
 export function MatchStage({ flags }: { flags: DevFlags }) {
   const [started, setStarted] = useState(!flags.title);
   const start = useCallback(() => setStarted(true), []);
-  const controller = useMatch(flags, started);
+  const [difficulty] = useDifficulty();
+  const controller = useMatch(flags, started, difficulty);
   const match = controller?.match ?? null;
   const act = useFinalAct(match);
   const view = useMemo(() => (match ? stageView(match, act) : titleView), [match, act]);
@@ -58,9 +60,12 @@ export function MatchStage({ flags }: { flags: DevFlags }) {
           </p>
         ) : null}
         {match?.outcome && act === "ending" ? (
-          <MatchEnd outcome={match.outcome} playerStats={controller!.stats} onRematch={controller!.rematch} />
+          <MatchEnd outcome={match.outcome} playerStats={controller!.stats} onRematch={controller!.restart} />
         ) : null}
-        <MuteButton />
+        <div className="absolute bottom-3 left-3 flex gap-2">
+          <MuteButton />
+          {playing ? <RestartButton onRestart={controller!.restart} /> : null}
+        </div>
       </div>
       {match?.phase === "round" ? (
         <TypingPanel
@@ -114,7 +119,7 @@ function MuteButton() {
       // Keep focus on the page: the next key belongs to the fight.
       onMouseDown={(event) => event.preventDefault()}
       onClick={toggle}
-      className="bg-ground absolute bottom-3 left-3 cursor-pointer p-2.5 focus-visible:outline-4 focus-visible:outline-white"
+      className="bg-ground cursor-pointer p-2.5 focus-visible:outline-4 focus-visible:outline-white"
     >
       <svg
         viewBox="0 0 24 24"

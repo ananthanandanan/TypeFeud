@@ -4,11 +4,19 @@
  * Match decisions run through the same pure session reducer used by replay.
  * Timers are one-shot: phase boundaries, round deadline and the impact beat.
  */
-import { ARENA_REVEAL_MS, BACKSPACE, type PlayerSlot, type ReplaySetup, type RoundName } from "@typefeud/game";
+import {
+  ARENA_REVEAL_MS,
+  BACKSPACE,
+  activeLine,
+  type PlayerSlot,
+  type ReplaySetup,
+  type RoundName,
+} from "@typefeud/game";
 import { useCallback, useEffect, useReducer, useRef } from "react";
 import type { DevFlags } from "@/dev/flags";
 import { useTuning } from "@/dev/tuning";
-import { buildGhostSchedule, ghostSeed } from "./ghost";
+import { eraseCount, eraseUnit, type EraseUnit } from "./erase";
+import { buildGhostSchedule, ghostSeed, READING_MS, tracesFor, type Difficulty } from "./ghost";
 import { createHistoryStore, recentLineIds } from "./history";
 import { intermissionMs, type MatchState, type SentTaunt } from "./machine";
 import { advanceSession, createSession, type SessionCommand, type SessionState } from "./session";
@@ -29,7 +37,8 @@ interface BrowserSession {
 type BrowserAction =
   | { type: "initialize"; setup: ReplaySetup; now: number }
   | { type: "restart"; setup: ReplaySetup; now: number }
-  | { type: "command"; command: SessionCommand; now: number; round?: RoundName; guard?: DealGuard };
+  | { type: "command"; command: SessionCommand; now: number; round?: RoundName; guard?: DealGuard }
+  | { type: "erase"; unit: EraseUnit; round: RoundName; now: number };
 
 function browserReducer(state: BrowserSession | null, action: BrowserAction): BrowserSession | null {
   if (action.type === "initialize" || action.type === "restart") {
@@ -39,11 +48,24 @@ function browserReducer(state: BrowserSession | null, action: BrowserAction): Br
   if (
     !state ||
     (action.round && action.round !== state.session.match.round.round) ||
-    (action.guard && action.guard.generation !== state.session.match.generation[action.guard.slot])
+    (action.type === "command" &&
+      action.guard &&
+      action.guard.generation !== state.session.match.generation[action.guard.slot])
   ) {
     return state;
   }
   const at = Math.max(action.now - state.origin, state.session.trace.events.at(-1)?.at ?? 0);
+  if (action.type === "erase") {
+    // Counted here, against the state it applies to, so fast keys never miscount.
+    const player = state.session.match.round.players[0];
+    const line = activeLine(player);
+    if (!line || !player.progress) return state;
+    let session = state.session;
+    for (let left = eraseCount(action.unit, line.text, player.progress.charIndex); left > 0; left--) {
+      session = advanceSession(session, { type: "input", input: { type: "key", slot: 0, key: BACKSPACE } }, at);
+    }
+    return session === state.session ? state : { ...state, session };
+  }
   const session = advanceSession(state.session, action.command, at);
   return session === state.session ? state : { ...state, session };
 }
@@ -52,11 +74,12 @@ export interface MatchController {
   match: MatchState;
   stats: PlayerMatchStats;
   sendTaunt: (taunt: SentTaunt) => void;
-  rematch: () => void;
+  /** a fresh match, from the results or from the middle of one */
+  restart: () => void;
 }
 
 /** Null until `started`: the title screen holds the match back. */
-export function useMatch(flags: DevFlags, started: boolean): MatchController | null {
+export function useMatch(flags: DevFlags, started: boolean, difficulty: Difficulty): MatchController | null {
   const { tuning } = useTuning();
   const [browser, dispatch] = useReducer(browserReducer, null);
   const initialized = useRef(false);
@@ -217,6 +240,10 @@ export function useMatch(flags: DevFlags, started: boolean): MatchController | n
     const { events } = buildGhostSchedule({
       seed: ghostSeed(seed, roundName, ghostGeneration),
       options: ghostOptions,
+      traces: tracesFor(difficulty),
+      // From this deal, not from the round: a schedule that began at zero would
+      // be overdue already, and every line after the first would land at once.
+      startAt: Math.max(0, performance.now() - origin - startedAt) + READING_MS[difficulty],
     });
 
     let index = 0;
@@ -243,11 +270,17 @@ export function useMatch(flags: DevFlags, started: boolean): MatchController | n
     arm();
 
     return () => window.clearTimeout(timer);
-  }, [flags.bot, phase, status, roundName, startedAt, origin, ghostGeneration, ghostOptions, seed]);
+  }, [flags.bot, phase, status, roundName, startedAt, origin, ghostGeneration, ghostOptions, seed, difficulty]);
 
   useEffect(() => {
     if (phase !== "round") return;
     const onKey = (ev: KeyboardEvent) => {
+      const unit = eraseUnit(ev);
+      if (unit && !(ev.target instanceof HTMLElement && ev.target.matches("input, textarea"))) {
+        ev.preventDefault();
+        if (roundName) dispatch({ type: "erase", unit, round: roundName, now: performance.now() });
+        return;
+      }
       if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
       if (ev.target instanceof HTMLElement && ev.target.matches("input, textarea")) return;
       if (ev.key === "Tab") {
@@ -283,15 +316,11 @@ export function useMatch(flags: DevFlags, started: boolean): MatchController | n
     });
   }, [session]);
 
-  const rematch = useCallback(() => {
-    if (!session || session.match.phase !== "results") return;
-    history.current?.finish({
-      sessionId: session.trace.setup.sessionId,
-      lineIds: session.match.round.players[0].seenLineIds,
-      wpm: resultStats(session.stats[0]).wpm,
-    });
+  // Finished matches are already in history; an abandoned one never enters it.
+  const restart = useCallback(() => {
+    if (!phase || phase === "arena") return;
     dispatch({ type: "restart", now: performance.now(), setup: setup() });
-  }, [session, setup]);
+  }, [phase, setup]);
 
   const sendTaunt = useCallback(
     (taunt: SentTaunt) => {
@@ -312,6 +341,6 @@ export function useMatch(flags: DevFlags, started: boolean): MatchController | n
     match: { ...match, roundStartedAt: match.roundStartedAt === null ? null : origin + match.roundStartedAt },
     stats: session.stats[0],
     sendTaunt,
-    rematch,
+    restart,
   };
 }

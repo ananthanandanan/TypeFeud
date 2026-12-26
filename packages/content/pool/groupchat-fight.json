@@ -1,0 +1,407 @@
+[
+  {
+    "id": "groupchat-fight-jab-001",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Say it to my face.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-002",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Pick up the fridge, coward.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-003",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "You broke my favorite mug!",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-004",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "That was the good chair!",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-005",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Come back here and lose!",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-006",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Put the table down slowly.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-007",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Is that all you typed?",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-008",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "My slippers hit harder than you.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-009",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Read this, right now!",
+    "wordCount": 4,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-010",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Get off my side!",
+    "wordCount": 4,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-011",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Kay? I'll show you kay!",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-012",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Block me, I dare you.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-013",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Mind the gap, genius.",
+    "wordCount": 4,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-014",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Eat every single word.",
+    "wordCount": 4,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-015",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Who taught you to swing?",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-016",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "No more typing, just swinging!",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-017",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Look what you made me throw!",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-018",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Hold still, this is long.",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-019",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Unfriend this, you overgrown notification!",
+    "wordCount": 5,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-jab-020",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "jab",
+    "text": "Four hours, one letter, no mercy.",
+    "wordCount": 6,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-001",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "This one is for the thumbs up, and this one is for the period.",
+    "wordCount": 14,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-002",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "You threw a whole kitchen at me instead of saying sorry.",
+    "wordCount": 11,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-003",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "I am going to put that letter back where you found it.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-004",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Catch this, since you never catch a single hint I send you.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-005",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "There goes the floor, and you still have not answered my question.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-006",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Every word you left out is about to come in through the window.",
+    "wordCount": 13,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-007",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "We are standing in the sky and you still want the last word.",
+    "wordCount": 13,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-008",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Stop hiding behind the counter and fight me like a grown adult.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-009",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Do you know how hard it is to swing a whole paragraph?",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-010",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Go ahead, type \"k\" one more time and see what falls down.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-011",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Nice dodge, but I have a longer sentence with your name on it.",
+    "wordCount": 13,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-012",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Look around you, this is what happens when nobody uses their words.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-013",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "My arms hurt, my feelings hurt, and I am only getting started.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-014",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Behind you is a city that heard all of this through the wall.",
+    "wordCount": 13,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-combo-015",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "combo",
+    "text": "Remember this the next time you leave me on read for lunch.",
+    "wordCount": 12,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-001",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "I have carried this friendship, this argument, and now this entire refrigerator, and I am going to set all three of them down on you.",
+    "wordCount": 25,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-002",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "You could have written one full sentence at any point tonight, and we would both still have a kitchen, a ceiling, and a door.",
+    "wordCount": 24,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-003",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "This is every message you never answered, stacked in order and tied together, and it is coming down on your head right now.",
+    "wordCount": 23,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-004",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "When they ask what happened to the building, I will tell them the truth, which is that somebody could not type two more letters.",
+    "wordCount": 24,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-005",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "For four hours I looked at one letter, and I learned its shape and its weight, and exactly how far I could throw it.",
+    "wordCount": 24,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-006",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "Before you hit me with that chair, I want you to know that I bought it because you said you liked the color.",
+    "wordCount": 23,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-007",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "Nobody in the history of arguments has ever fallen off a kitchen, but you are standing right on the edge and I believe in you.",
+    "wordCount": 25,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-008",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "Take a good look at the hole in the wall, because it is still more open than you have been with me all year.",
+    "wordCount": 24,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-009",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "Listen, I am tired and you are tired and the moon is watching, so let me finish this with one very large sentence.",
+    "wordCount": 23,
+    "tags": ["texting"]
+  },
+  {
+    "id": "groupchat-fight-haymaker-010",
+    "arena": "group_chat",
+    "round": "fight",
+    "tier": "haymaker",
+    "text": "All I wanted was dinner and an answer, and now I am on a flying floor, hitting my best friend with the alphabet.",
+    "wordCount": 23,
+    "tags": ["texting"]
+  }
+]

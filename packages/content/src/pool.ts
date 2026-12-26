@@ -7,11 +7,13 @@
  */
 
 import groupchatDebate from "../pool/groupchat-debate.json";
+import groupchatFight from "../pool/groupchat-fight.json";
+import groupchatRoast from "../pool/groupchat-roast.json";
 import groupchatTaunts from "../pool/groupchat-taunts.json";
 import { contentPoolSchema, tauntPoolSchema } from "./schema";
 import type { ContentLine, ContentPool, Taunt } from "./schema";
 
-export const POOL: ContentPool = contentPoolSchema.parse(groupchatDebate);
+export const POOL: ContentPool = contentPoolSchema.parse([...groupchatDebate, ...groupchatRoast, ...groupchatFight]);
 export const TAUNTS: Taunt[] = tauntPoolSchema.parse(groupchatTaunts);
 
 /** Every field is optional and narrows independently; no query means the pool. */

@@ -1,8 +1,9 @@
 "use client";
 
 import type { MatchOutcome } from "@typefeud/game";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FIGHTER_NAME } from "@/components/match-hud";
+import { DifficultyPicker, Keycap, useKey } from "@/components/shortcuts";
 import { resultStats, type PlayerMatchStats } from "@/match/stats";
 
 /** The morning after. SPEC §6.6: the rematch is the obvious next thing. */
@@ -21,7 +22,16 @@ export function MatchEnd({
   // Whoever lost is the one who texts first.
   const sender = winner === 0 ? "bg-opponent" : "bg-you";
 
-  useEffect(() => rematch.current?.focus({ preventScroll: true }), []);
+  // A match can end mid-word. Let the hands stop before keys mean something else.
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      setSettled(true);
+      rematch.current?.focus({ preventScroll: true });
+    }, 700);
+    return () => window.clearTimeout(id);
+  }, []);
+  useKey("r", onRematch, settled);
 
   return (
     <section
@@ -40,12 +50,16 @@ export function MatchEnd({
         <Stat label="BIGGEST HIT" value={stats.biggestHit?.damage ?? 0} />
       </dl>
       <p className={`${sender} text-ground mt-6 px-5 py-4 text-xl font-bold`}>u hungry?</p>
+      <div className="border-edge mt-6 border-2">
+        <DifficultyPicker enabled={settled} />
+      </div>
       <button
         ref={rematch}
         type="button"
         onClick={onRematch}
-        className="font-display bg-momentum text-ground mt-6 w-full cursor-pointer py-5 text-3xl hover:bg-white focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"
+        className="font-display bg-momentum text-ground mt-3 flex w-full cursor-pointer items-center justify-center gap-3 py-5 text-3xl hover:bg-white focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
+        <Keycap>R</Keycap>
         REMATCH
       </button>
     </section>
