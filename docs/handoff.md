@@ -35,7 +35,6 @@ give each prop a spot.
   must hold its own copy of the outcome, as `Damage` in `match-hud.tsx` does.
 - `toon` sets `shadowSide: FrontSide`. Without it every body sits in the shadow of
   its own outline.
-
 - The ghost's schedule must start from the deal, not the round (`startAt` in
   `use-match.ts`). Until 2026-12-27 it did not, and every ghost line after the first
   landed about half a second after the last.
@@ -48,5 +47,6 @@ on the clock, so players rarely see the knockout. This is the first job for #12.
 
 ## Next
 
-`docs/roadmap.md` has the order through to launch. Next up is #12, then putting the
-solo game on Cloudflare.
+Work paused on 2026-12-27 with everything on `main`. Read `docs/roadmap.md`: it has the
+order, every feature discussed, and what is still undecided. Confirm the order with the
+owner, then start with step 1, the home page design in pen.dev.
